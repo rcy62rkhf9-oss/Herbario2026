@@ -15,15 +15,15 @@
 <title>Herbário — Acervo Botânico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=Bebas+Neue&family=Lora:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
   /* --- paleta ---------------------------------------------------------
-     fundo: verde militar profundo, levemente quente
-     acentos suavizados um grau para acolher em vez de alarmar          */
-  --breu:#1A1917; --carvao:#252220; --carvao2:#302C29;
-  --linha:#343029; --linha2:#4A433B;
+     fundo quase preto, levemente quente — acentos suavizados um grau
+     pra acolher em vez de alarmar, com um único realce neon contido    */
+  --breu:#070605; --carvao:#151210; --carvao2:#1E1A16;
+  --linha:#2A251E; --linha2:#3D362C;
   --marfim:#F0EBE3; --cinza:#9B9288;
   /* três acentos sobre a base cinza-quente, só em detalhes e menus */
   --seiva:#86A45E;        /* verde     — tenho      */
@@ -36,15 +36,21 @@
   --claro:#FBF2EE;        /* texto sobre o vermelho */
   --quente:#A85A3C;       /* vermelho terroso — erva quente */
   --morna:#C9A227;        /* amarelo ouro     — erva morna  */
+  /* realce neon: só pra pontos raros e deliberados (CTA único, selo, foco de teclado) —
+     nunca em áreas grandes nem em estados que repetem centenas de vezes na tela */
+  --neon:#CFEE6B;
+  --neon-linha:rgba(207,238,107,.4);
   --sans:"Articulat CF","ArticulatCF","Articulat","Hanken Grotesk",system-ui,-apple-system,sans-serif;
-  --serif:var(--sans); --mono:var(--sans);
+  --display:"Bebas Neue","Hanken Grotesk",var(--sans);   /* títulos grandes, condensados */
+  --serif:"Lora",Georgia,serif;                            /* serifada leve, nomes de erva e destaques */
+  --mono:var(--sans);
   --r:18px;   /* raio grande, cantos macios */
   --r2:12px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--breu)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:radial-gradient(120% 70% at 50% -12%,#221F1B 0%,var(--breu) 55%) fixed;
+body{margin:0;background:radial-gradient(120% 70% at 50% -12%,#151210 0%,var(--breu) 55%) fixed;
   color:var(--marfim);font-family:var(--sans);
   overflow-x:hidden;overscroll-behavior-y:none;
   font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;
@@ -59,8 +65,11 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
 .contagem,.alerta,.dica-vazia,.sheet-in{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 20px -10px rgba(0,0,0,.55)}
 .sheet-in{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 -18px 40px -20px rgba(0,0,0,.6)}
+/* cartões "de verdade" (seções, não linhas de lista) ganham borda fina — acabamento mais vidrado */
+.bloco,.trono,.backup,.vb-bloco,.cobertura,.equilibrio,.reg-receita,.ficha-nota,.registro,.anotada{
+  border:1px solid var(--linha2)}
 button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-:focus-visible{outline:2px solid var(--seiva);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
 .mono{font-family:var(--mono)}
 svg{flex:0 0 auto}
 .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;
@@ -79,17 +88,25 @@ svg{flex:0 0 auto}
 .sp-marca{display:block;font-size:15px;font-weight:600;letter-spacing:.42em;text-indent:.42em;
   color:var(--marfim)}
 .sp-beta{display:inline-block;margin-top:13px;padding:5px 13px;border-radius:99px;
-  background:rgba(210,160,60,.14);color:var(--ambar);font-size:9.5px;font-weight:600;
-  letter-spacing:.19em;text-transform:uppercase}
+  background:rgba(207,238,107,.08);color:var(--neon);font-size:9.5px;font-weight:600;
+  letter-spacing:.19em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--neon-linha)}
 .sp-in h2{margin:30px 0 0;font-size:25px;font-weight:600;letter-spacing:-.026em;line-height:1.25;
   color:var(--marfim)}
 .sp-in p{margin:15px 0 0;font-size:14px;font-weight:200;line-height:1.65;color:var(--cinza)}
 .sp-fino{font-size:12.5px!important;padding-top:15px;margin-top:18px!important;
   border-top:1px solid var(--linha)}
 .sp-fino b{font-weight:600;color:var(--marfim)}
-.sp-in .btn{margin-top:32px;padding:12px;font-size:13px;letter-spacing:.05em}
+.sp-nome{margin-top:22px;text-align:left}
 .sp-nao{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:8px 14px;
   border-radius:99px;font-size:12px;font-weight:600;color:var(--seiva)}
+.sp-nao[hidden]{display:none}
+.sp-pular{position:absolute;top:calc(18px + env(safe-area-inset-top));right:18px;
+  padding:8px 12px;font-size:12px;font-weight:600;color:var(--cinza);letter-spacing:.02em}
+.sp-dots{display:flex;justify-content:center;gap:6px;margin-top:26px}
+.sp-dots i{display:block;width:6px;height:6px;border-radius:99px;background:var(--linha2);transition:.2s}
+.sp-dots i.ativo{width:18px;background:var(--neon)}
+.sp-nav{display:flex;gap:10px;margin-top:20px}
+.sp-nav .btn{margin-top:0;flex:1;padding:12px;font-size:13px;letter-spacing:.05em}
 .sp-nao svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round}
 
@@ -99,9 +116,12 @@ svg{flex:0 0 auto}
 .top-in{padding:10px 18px 0}
 .eyebrow{display:flex;align-items:center;gap:7px;font-size:9.5px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--cinza)}
-h1{font-family:var(--sans);font-weight:600;font-size:27px;line-height:1;margin:6px 0 0;
-  letter-spacing:-.028em}
-h1 em{font-style:normal;color:var(--cinza)}
+h1{font-family:var(--display);font-weight:400;font-size:32px;line-height:1;margin:6px 0 0;
+  letter-spacing:.012em;text-transform:uppercase}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;
+  letter-spacing:0;color:var(--neon)}
+.capa-nome{margin-top:9px}
+.capa-nome .v-novo-inline{max-width:280px}
 
 .barra{display:flex;gap:2px;height:5px;margin:12px 0 8px;background:var(--carvao);
   border-radius:99px;overflow:hidden;padding:0}
@@ -162,7 +182,7 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
 
 .info{display:block;text-align:left;width:100%;background:none;border:0;padding:0 76px 0 0}
 .cab{display:block}
-.nome{font-size:17px;font-weight:600;letter-spacing:-.018em;
+.nome{font-family:var(--serif);font-style:italic;font-size:19px;font-weight:400;letter-spacing:0;
   color:var(--marfim);line-height:1.25}
 .linha[data-nv="0"] .nome{font-weight:500;color:#D3CEC6}
 .canto{position:absolute;top:14px;right:12px;width:68px;display:flex;flex-direction:column;
@@ -274,8 +294,9 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
   box-shadow:inset 0 0 0 1px rgba(196,73,47,.4)}
 .alerta[hidden]{display:none}
 .abertura{padding:22px 4px 4px}
-.abertura h2{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:600;
-  letter-spacing:-.024em;margin:0;line-height:1.1}
+.abertura h2{display:flex;align-items:center;gap:9px;font-family:var(--display);
+  font-size:27px;font-weight:400;text-transform:uppercase;
+  letter-spacing:.012em;margin:0;line-height:1.1}
 .abertura p{margin:8px 0 0;font-size:13.5px;color:var(--cinza)}
 .recorte{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:14px;
   padding:12px 14px;background:rgba(210,160,60,.13);border-radius:var(--r2)}
@@ -315,13 +336,32 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
 .backup h4 svg{color:var(--seiva)}
 .backup p{margin:0 0 13px;font-size:12.5px;color:var(--cinza);line-height:1.55}
 .backup .btn{padding:12px;font-size:13px;background:rgba(255,255,255,.06)}
+.backup-div{margin:16px 0;border-top:1px solid var(--linha)}
+
+/* ---- relatório em PDF: invisível na tela, só existe pra impressão ---- */
+.relatorio-pdf{display:none}
+@media print{
+  body > *:not(.relatorio-pdf){display:none!important}
+  .relatorio-pdf{display:block!important;background:#fff;color:#1a1917;
+    padding:0;font-family:var(--sans)}
+  .relatorio-pdf h1{font-size:22px;margin:0 0 2px}
+  .relatorio-pdf .rel-data{font-size:12px;color:#6b6b6b;margin:0 0 22px}
+  .relatorio-pdf h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid #ddd;padding-bottom:6px}
+  .relatorio-pdf h3{font-size:13px;margin:14px 0 4px;color:#3a3a3a}
+  .relatorio-pdf ul{margin:0 0 4px;padding-left:18px}
+  .relatorio-pdf li{font-size:12.5px;line-height:1.6}
+  .relatorio-pdf .rel-notas li{list-style:none;margin:0 0 10px}
+  .relatorio-pdf .rel-notas b{display:block;font-size:13px}
+  .relatorio-pdf .rel-notas p{margin:2px 0 0;font-size:12px;color:#333;white-space:pre-wrap}
+}
 .cola{width:100%;margin:9px 0;padding:12px;border:0;border-radius:var(--r2);
   background:rgba(0,0,0,.22);color:var(--marfim);font-family:var(--sans);font-size:16px;resize:vertical}
 .cola::placeholder{color:#736A61}
 
 /* ============ ficha ============ */
 .ficha-cab{padding:4px 18px 4px}
-.ficha-cab h3{font-size:25px;font-weight:600;letter-spacing:-.026em;margin:0;line-height:1.1}
+.ficha-cab h3{font-family:var(--serif);font-style:italic;font-size:28px;font-weight:400;
+  letter-spacing:0;margin:0;line-height:1.1}
 .ficha-est{display:inline-flex;margin-right:6px;align-items:center;gap:6px;margin:9px 0 0;padding:5px 11px;
   border-radius:99px;background:var(--carvao);font-size:10.5px;font-weight:600;
   letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
@@ -394,12 +434,15 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
   padding:13px 42px 13px 15px;border-radius:var(--r2);background:var(--carvao);transition:.15s}
 .v-item[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--seiva)}
 .vi-nome{display:block;font-size:15px;font-weight:200;letter-spacing:.004em;color:var(--marfim)}
+.vi-sin{display:block;font-style:normal;margin-top:2px;font-size:10.5px;color:var(--cinza)}
 .vi-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:10px}
 .vi-ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--cinza)}
 .v-item[aria-pressed="true"] .vi-ico{color:var(--seiva)}
 .v-novo{display:flex;align-items:center;gap:8px;width:100%;padding:13px 14px;border-radius:var(--r2);
   background:rgba(134,164,94,.13);color:var(--seiva-txt);font-size:13px;font-weight:500;text-align:left}
 .v-novo b{font-weight:700}
+.v-novo.intencao-sugestao{background:rgba(207,238,107,.1);color:var(--neon);
+  box-shadow:inset 0 0 0 1px var(--neon-linha);margin-bottom:9px}
 .vchip.esc.proprio{background:transparent;color:var(--marfim);
   box-shadow:inset 0 0 0 1.5px var(--linha2)}
 
@@ -410,8 +453,8 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
   transition:.15s}
 .vchip[aria-pressed="true"]{background:var(--marfim);color:var(--escuro);font-weight:500}
 .tag-propria{margin-left:6px;font-style:normal;font-size:8px;font-weight:700;letter-spacing:.08em;
-  text-transform:uppercase;opacity:.6}
-.vchip[aria-pressed="true"] .tag-propria{opacity:.5}
+  text-transform:uppercase;color:var(--neon);opacity:.85}
+.vchip[aria-pressed="true"] .tag-propria{color:var(--escuro);opacity:.55}
 .vchip-add{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:99px;
   background:transparent;box-shadow:inset 0 0 0 1px var(--linha2);color:var(--cinza);
   font-size:13px;font-weight:500}
@@ -481,7 +524,8 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
 .anotada{display:block;width:100%;text-align:left;margin-bottom:10px;padding:16px 17px;
   background:var(--carvao);border-radius:var(--r)}
 .an-cab{display:flex;align-items:baseline;gap:9px}
-.an-cab b{flex:1;min-width:0;font-size:15.5px;font-weight:600;letter-spacing:-.014em;color:var(--marfim)}
+.an-cab b{flex:1;min-width:0;font-family:var(--serif);font-style:italic;font-size:18px;
+  font-weight:400;letter-spacing:0;color:var(--marfim)}
 .an-al{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:9px;font-weight:600;
   letter-spacing:.09em;text-transform:uppercase;color:var(--brasa-luz)}
 .an-ox{display:block;margin-top:6px}
@@ -547,13 +591,23 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
 .vb-conta{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--linha);
   font-size:11.5px;font-weight:500;color:var(--cinza)}
 .vb-lista{margin-top:10px}
+.vb-select{appearance:none;-webkit-appearance:none;display:block;width:100%;margin-top:10px;
+  padding:13px 40px 13px 14px;border:1px solid var(--linha2);border-radius:var(--r2);
+  background-color:var(--carvao2);color:var(--marfim);font-family:inherit;font-size:15px;
+  color-scheme:dark;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%239B9288' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+.vb-escolhidas{margin:9px 0 0;font-family:var(--serif);font-style:italic;font-size:14px;
+  color:var(--cinza)}
+.vb-escolhidas svg{color:var(--seiva);margin-right:4px;vertical-align:-1px}
 
 .op-erva{display:block;position:relative;width:100%;text-align:left;margin-bottom:8px;
   padding:12px 40px 12px 14px;border-radius:var(--r2);background:rgba(255,255,255,.04);transition:.15s}
 .op-erva:last-child{margin-bottom:0}
 .op-erva[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--seiva)}
 .oe-cab{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-.oe-cab b{font-size:14.5px;font-weight:600;letter-spacing:-.012em;color:var(--marfim)}
+.oe-cab b{font-family:var(--serif);font-style:italic;font-size:16.5px;font-weight:400;
+  letter-spacing:0;color:var(--marfim)}
 .oe-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:10px}
 .oe-multi{font-style:normal;font-size:10px;font-weight:500;color:var(--ambar)}
 .oe-ico{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--cinza)}
@@ -604,8 +658,10 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
   justify-content:center;background:rgba(255,255,255,.06);color:var(--cinza);
   font-size:11.5px;font-weight:700}
 .ri-info{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0}
-.ri-nome{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:15px;font-weight:600;
-  letter-spacing:-.014em;color:var(--marfim);line-height:1.3}
+.ri-nome{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-family:var(--serif);
+  font-style:italic;font-size:17px;font-weight:400;
+  letter-spacing:0;color:var(--marfim);line-height:1.3}
+.ri-nome .ri-al,.ri-nome .ri-rp{font-family:var(--sans);font-style:normal}
 .ri-al,.ri-rp{font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.1em;
   text-transform:uppercase;padding:2px 7px;border-radius:99px}
 .ri-al{display:inline-flex;align-items:center;gap:4px;color:var(--brasa-luz);
@@ -636,9 +692,17 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
   font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cinza)}
 .reg-v{margin:0 0 10px;font-size:14px;font-weight:200;line-height:1.6;color:var(--ambar)}
 .reg-receita ul{margin:0;padding-left:17px}
-.reg-receita li{font-size:14.5px;font-weight:500;line-height:1.7;color:var(--marfim)}
+.reg-receita li{font-family:var(--serif);font-style:italic;font-size:16px;font-weight:400;
+  line-height:1.7;color:var(--marfim)}
 .reg-acoes{padding:22px 18px 30px}
 .reg-acoes .btn+.btn{margin-top:9px}
+.humor-chips{display:flex;gap:7px;flex-wrap:wrap}
+.humor-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;
+  background:var(--carvao);color:var(--cinza);font-size:12.5px;font-weight:500;
+  box-shadow:inset 0 0 0 1px var(--linha2);transition:.15s}
+.humor-chip .humor-ico{font-size:15px;line-height:1}
+.humor-chip[aria-pressed="true"]{background:var(--neon);color:var(--escuro);
+  font-weight:700;box-shadow:none}
 
 .registro{position:relative;margin-bottom:10px;padding:16px 44px 16px 17px;
   background:var(--carvao);border-radius:var(--r)}
@@ -646,11 +710,43 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
 .rg-cab b{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--marfim)}
 .rg-cab i{font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.09em;color:var(--cinza)}
 .rg-v{margin:7px 0 0;font-size:12.5px;font-weight:200;color:var(--ambar);line-height:1.5}
-.rg-e{margin:6px 0 0;font-size:12.5px;color:var(--cinza);line-height:1.5}
+.rg-e{margin:6px 0 0;font-family:var(--serif);font-style:italic;font-size:14px;
+  color:var(--cinza);line-height:1.5}
 .rg-n{margin:9px 0 0;padding-top:9px;border-top:1px solid var(--linha);font-size:13px;
   color:var(--marfim);font-weight:200;line-height:1.6}
+.rg-n.esc-texto{border-top:0;padding-top:0;margin-top:10px;white-space:pre-wrap;font-size:14px}
+.escrever-btn{margin:16px 4px 0}
 .rg-x{position:absolute;right:10px;top:11px;width:28px;height:28px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;color:#6E7666}
+.rg-humor{display:inline-flex;align-items:center;gap:3px;font-size:14px}
+.rg-humor i{font-style:normal;font-size:11px;color:var(--cinza)}
+
+/* ---- diário: sequência, reflexo do mês, ervas mais usadas ---- */
+.sequencia{margin:16px 4px 0;font-size:13.5px;font-weight:600;color:var(--marfim)}
+.reflexo{margin:16px 4px 0;padding:16px;background:var(--carvao);border:1px solid var(--linha2);
+  border-radius:var(--r)}
+.reflexo h4{display:flex;align-items:center;gap:7px;margin:0;font-size:10.5px;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--neon)}
+.reflexo>p{margin:8px 0 0;font-size:13px;color:var(--cinza)}
+.reflexo-rotulo{margin:14px 0 6px;font-size:10.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--cinza)}
+.vibra-chips{display:flex;flex-wrap:wrap;gap:6px}
+.vibra-chip{padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:600;transition:.15s}
+.vibra-chip i{font-style:normal;margin-left:5px;opacity:.75}
+.usomais{padding:2px 4px}
+.uso-linha{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;
+  padding:8px 0}
+.uso-nome{font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--marfim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}
+.uso-barra{height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.uso-barra i{display:block;height:100%;border-radius:99px;background:var(--seiva);min-width:4px}
+.uso-num{font-size:11px;color:var(--cinza);white-space:nowrap}
+.diario-filtro-ativo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.diario-pin-box{margin-top:12px}
+
+/* ---- diário: PIN ---- */
+.pin-erro{margin:10px 0 0;text-align:center;font-size:12.5px;font-weight:600;color:var(--brasa-luz)}
+.pin-esqueci{display:block;margin:14px auto 0;font-size:12px;color:var(--cinza);text-decoration:underline}
 
 /* ---- ficha: ação e anotações ---- */
 .ficha-acoes{padding:4px 14px 0}
@@ -681,9 +777,17 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
   border-radius:var(--r2);background:var(--carvao2);color:var(--marfim);font-family:var(--sans);
   font-size:15px;color-scheme:dark}
 #lembIntervaloBox{margin:8px 18px 0}
-.alerg{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 13px;border-radius:99px;
-  background:rgba(255,255,255,.05);color:var(--cinza);font-size:12px;font-weight:500;transition:.16s}
-.alerg[aria-pressed="true"]{background:rgba(196,73,47,.18);color:var(--brasa-luz)}
+#entradaTexto{display:block;width:calc(100% - 36px);margin:0 18px;padding:12px;border:0;
+  border-radius:var(--r2);background:rgba(0,0,0,.22);color:var(--marfim);
+  font-family:var(--sans);font-size:15px;line-height:1.5;resize:vertical}
+#entradaTexto::placeholder{color:#736A61}
+#entradaCorpo .humor-chips{margin:0 18px 14px}
+#entradaCorpo .campo-grande{margin:0 18px 4px;border-radius:var(--r2)}
+.alerg-topo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  margin:0 0 14px;padding:13px;border-radius:var(--r2);
+  background:rgba(196,73,47,.14);box-shadow:inset 0 0 0 1px rgba(196,73,47,.4);
+  color:var(--brasa-luz);font-size:14px;font-weight:700;letter-spacing:.01em;transition:.16s}
+.alerg-topo[aria-pressed="true"]{background:var(--brasa-luz);color:var(--claro);box-shadow:none}
 .ficha-alerg{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;padding:5px 11px;
   border-radius:99px;background:rgba(196,73,47,.18);color:var(--brasa-luz);font-size:10.5px;
   font-weight:600;letter-spacing:.06em;text-transform:uppercase}
@@ -702,7 +806,8 @@ main{min-height:60vh;min-height:60dvh;padding:0 14px}
 
 .fab-nova{display:none;position:fixed;top:calc(18px + env(safe-area-inset-top));right:16px;z-index:25;
   width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;
-  background:var(--seiva);color:var(--escuro);box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:.6}
+  background:var(--neon);color:var(--escuro);
+  box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 5px rgba(207,238,107,.12);opacity:.85}
 .fab-nova .ico{width:10px;height:10px}
 body[data-aba="estoque"] .fab-nova{display:flex}
 
@@ -759,9 +864,9 @@ body[data-aba="estoque"] .fab-nova{display:flex}
 #filtrosAtivos .chip{min-height:36px;white-space:normal;text-align:left}
 /* Herbário: layout de estoque, específico da tela de inventário. */
 body[data-aba="estoque"] main{padding-right:38px}
-body[data-aba="estoque"] .linha[data-nv="3"]{background:#303c29}
-body[data-aba="estoque"] .linha[data-nv="2"]{background:#473a25}
-body[data-aba="estoque"] .linha[data-nv="1"]{background:#462e29}
+/* status agora só na faixinha da borda esquerda (.linha::before) — o fundo do
+   card inteiro ficava na mesma família de cor dos selos de orixá/trono (ex.:
+   verde = "tenho" E também Trono do Conhecimento), então competiam entre si */
 body[data-aba="estoque"] .acoes{grid-template-columns:repeat(3,minmax(0,1fr))}
 body[data-aba="estoque"] .acoes .nv{height:52px;color:#C8C9BC}
 body[data-aba="estoque"] .acoes .nv u{font-size:10px;letter-spacing:.02em}
@@ -786,8 +891,7 @@ body.filtros-abertos{overflow:hidden}
 
 /* Compact inventory cards and an on-demand native alphabetical picker. */
 body[data-aba="estoque"] main{padding:0 14px}
-body[data-aba="estoque"] h1{font-size:24px;line-height:1.24;letter-spacing:-.022em}
-body[data-aba="estoque"] h1 span{display:block;font-size:16px;font-weight:400;color:var(--cinza);margin-top:3px}
+body[data-aba="estoque"] h1{font-size:26px;line-height:1.24;letter-spacing:.01em}
 body[data-aba="estoque"] .linha{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;padding:11px 14px;margin-bottom:8px}
 body[data-aba="estoque"] .info{display:contents}
 body[data-aba="estoque"] .cab{grid-column:1;grid-row:1;align-self:center;display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;padding:2px 0}
@@ -820,6 +924,70 @@ body[data-aba="estoque"] .letra{padding-top:10px;padding-bottom:6px}
 #indiceAZ{font:inherit;font-size:13px;color:var(--marfim);background:var(--carvao);border:1px solid var(--linha2);border-radius:9px;padding:7px;min-height:36px;min-width:62px}
 .ver-verbos:focus-visible,.linha>.nv-banho:focus-visible,#indiceAZ:focus-visible{outline:2px solid var(--marfim);outline-offset:2px}
 @media(min-width:640px){#atalhoLetras{max-width:640px;margin:auto}}
+
+/* Montar banho — intenção em linguagem comum */
+.int-item .vi-nome{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.int-item .vi-nome b{font-size:16px;font-weight:700;color:var(--marfim)}
+.int-de{font-style:normal;font-size:13px;color:var(--cinza)}
+.int-rot{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--seiva-txt)}
+.int-alt{font-style:normal;font-size:11.5px;color:var(--cinza)}
+.int-escolhidas{margin:14px 0 4px}
+.int-chip{display:inline-flex;align-items:center;gap:6px}
+.explorar{margin:16px 0 4px;border-top:1px solid var(--linha);padding-top:12px}
+.explorar>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:600;color:var(--cinza);padding:6px 0}
+.explorar>summary::-webkit-details-marker{display:none}
+.explorar>summary::after{content:"▾";margin-left:auto;font-size:12px;transition:transform .2s}
+.explorar[open]>summary::after{transform:rotate(180deg)}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:16px 0 8px;padding:4px;
+  background:var(--carvao);border:1px solid var(--linha);border-radius:14px}
+.modo{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--cinza);
+  font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.modo[aria-selected="true"]{background:var(--carvao2);color:var(--marfim);box-shadow:inset 0 0 0 1px var(--linha2)}
+.ox-grupo{margin:12px 0 0}
+.ox-trono{margin:0 0 6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.banho-atual{border-top:1px solid var(--linha);padding-top:18px;margin-top:22px}
+.int-bloco{margin:12px 0 0;border:1px solid var(--linha2);border-radius:14px;background:var(--carvao);padding:0 12px}
+.int-bloco>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 2px}
+.int-bloco>summary::-webkit-details-marker{display:none}
+.int-bloco>summary::after{content:"▾";font-size:12px;color:var(--cinza);transition:transform .2s}
+.int-bloco[open]>summary::after{transform:rotate(180deg)}
+.ib-tit{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ib-tit b{font-size:16px;color:var(--marfim)}
+.ib-tit i{font-style:normal;font-size:12px;display:flex;align-items:center;gap:5px}
+.ib-ok{color:var(--seiva-txt)} .ib-falta{color:var(--ambar)}
+.ib-n{font-size:11px;color:var(--cinza);white-space:nowrap}
+.int-bloco .vb-lista{padding-bottom:12px}
+.tag-sug{font-style:normal;font-size:10px;font-weight:500;color:var(--cinza);opacity:.75;letter-spacing:.02em}
+.banho-drop{margin:26px 0 0;border-radius:16px;background:#1C2A31;border:1px solid #355260;padding:0 14px}
+.banho-drop>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 2px;color:#B7D5E2}
+.banho-drop>summary::-webkit-details-marker{display:none}
+.banho-drop>summary::after{content:"▾";font-size:12px;transition:transform .2s}
+.banho-drop[open]>summary::after{transform:rotate(180deg)}
+.bd-tit{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bd-tit b{font-size:15px;color:#D0E6EF}
+.bd-tit i{font-style:normal;font-size:12px;color:#8FB0BE}
+.bd-par{font-style:normal;color:var(--ambar)}
+.bd-corpo{padding-bottom:14px}
+.banho-drop .aviso-impar{margin:0 0 12px}
+/* uma cor por aba do Montar banho */
+body{--m-int:#C3A6EE;--m-erva:#7FCBB0;--m-ox:#EBA47C}
+[data-modo="intencao"]{--modo:var(--m-int);--modo-bg:rgba(195,166,238,.14);--modo-ln:rgba(195,166,238,.45)}
+[data-modo="erva"]{--modo:var(--m-erva);--modo-bg:rgba(127,203,176,.14);--modo-ln:rgba(127,203,176,.45)}
+[data-modo="orixa"]{--modo:var(--m-ox);--modo-bg:rgba(235,164,124,.14);--modo-ln:rgba(235,164,124,.45)}
+.modo{display:flex;align-items:center;justify-content:center;gap:7px}
+.modo-pt{width:7px;height:7px;border-radius:99px;background:var(--modo);opacity:.7}
+.modo[aria-selected="true"]{background:var(--modo-bg);color:var(--modo);box-shadow:inset 0 0 0 1px var(--modo-ln)}
+.modo[aria-selected="true"] .modo-pt{opacity:1}
+body[data-aba="banho"] .pergunta h3{color:var(--modo)}
+body[data-aba="banho"] .pergunta{border-left:3px solid var(--modo);padding-left:12px}
+body[data-aba="banho"] .campo-grande{box-shadow:inset 0 0 0 1px var(--modo-ln)}
+body[data-aba="banho"] .int-bloco{border-color:var(--modo-ln)}
+body[data-aba="banho"] .int-bloco>summary b{color:var(--modo)}
+body[data-aba="banho"] .int-chip{background:var(--modo-bg)!important;color:var(--modo)!important;box-shadow:inset 0 0 0 1px var(--modo-ln)}
+body[data-aba="banho"] .int-item .vi-nome b{color:var(--modo)}
+.avancar:disabled,.acao .btn:disabled{opacity:.4;pointer-events:none}
+.aviso-impar{margin:14px 0}
 </style>
 </head>
 <body>
@@ -828,17 +996,18 @@ body[data-aba="estoque"] .letra{padding-top:10px;padding-bottom:6px}
   <div class="sp-in">
     <span class="sp-marca">HERBÁRIO</span>
     <span class="sp-beta">versão beta</span>
-    <h2>Oi! Este é um modelo<br>exclusivo para testes.</h2>
-    <p>Algumas coisas ainda vão mudar de lugar. O que você marcar fica gravado neste aparelho — e não se perde quando o herbário for atualizado.</p>
-    <p class="sp-fino">Guarde de vez em quando o <b>arquivo do registro</b>, no fim da lista de ervas. É a sua cópia de segurança.</p>
-    <button class="btn btn-add" id="spEntrar">ENTRAR NO HERBÁRIO</button>
-    <button class="sp-nao" id="spNao"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 10.4l3.9 3.9L16.4 5.4"/></svg>não mostrar de novo</button>
+    <button class="sp-pular" id="spPular" type="button">pular</button>
+    <div id="spConteudo"></div>
+    <div class="sp-dots" id="spDots"></div>
+    <div class="sp-nav" id="spNav"></div>
+    <button class="sp-nao" id="spNao" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 10.4l3.9 3.9L16.4 5.4"/></svg>não mostrar de novo</button>
   </div>
 </div>
 
 <div class="capa">
   <div class="eyebrow" id="eyebrow">Acervo Botânico</div>
   <h1 id="tituloHerbario">Herbário</h1>
+  <div class="capa-nome" id="capaNome" hidden></div>
   <div class="barra" id="barra" aria-hidden="true"></div>
   <div class="legenda" id="legenda"></div>
 </div>
@@ -878,7 +1047,7 @@ body[data-aba="estoque"] .letra{padding-top:10px;padding-bottom:6px}
 <div class="sheet" id="ficha" hidden role="dialog" aria-modal="true" aria-label="Verbos atuantes">
   <div class="sheet-in">
     <div class="sheet-top"><h3>Verbos atuantes</h3><button id="fecharFicha" aria-label="Fechar"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <p class="sheet-dica">Toque num verbo para começar o banho por intenção (aba Diário) — não afeta esta erva.</p>
+    <p class="sheet-dica">Verbos de poder desta erva. Toque em um para somá-lo à intenção do banho — ele aparece na aba Montar banho, onde você monta a receita e vê quais ervas carregam esse poder, inclusive as que você já tem.</p>
     <div id="fichaCorpo"></div>
   </div>
 </div>
@@ -901,7 +1070,16 @@ body[data-aba="estoque"] .letra{padding-top:10px;padding-bottom:6px}
   </div>
 </div>
 
+<div class="sheet" id="entradaSheet" hidden role="dialog" aria-modal="true" aria-label="Nova entrada no diário">
+  <div class="sheet-in">
+    <div class="sheet-top"><h3>Nova entrada</h3><button id="fecharEntradaSheet" aria-label="Fechar"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div id="entradaCorpo"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" hidden aria-live="polite"></div>
+
+<div class="relatorio-pdf" id="relatorioPDF"></div>
 
 <button id="fabNovaErva" class="fab-nova" aria-label="Cadastrar erva própria">
   <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.4v11.2M4.4 10h11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -909,7 +1087,7 @@ body[data-aba="estoque"] .letra{padding-top:10px;padding-bottom:6px}
 
 <nav class="tabs" role="tablist">
   <button class="tab" role="tab" data-aba="estoque" aria-selected="true"><span class="tab-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.2 3.4h7.6v2.2l-1 1.2v9.6a1 1 0 01-1 1H8.2a1 1 0 01-1-1V6.8l-1-1.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.2 11h5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tab-rot">Herbário</span></button>
-  <button class="tab" role="tab" data-aba="banho" aria-selected="false"><span class="tab-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.4S5.2 8.2 5.2 11.4a4.8 4.8 0 009.6 0C14.8 8.2 10 2.4 10 2.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="badge" id="badgeBanho" hidden>0</span></span><span class="tab-rot">Banho</span></button>
+  <button class="tab" role="tab" data-aba="banho" aria-selected="false"><span class="tab-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.4S5.2 8.2 5.2 11.4a4.8 4.8 0 009.6 0C14.8 8.2 10 2.4 10 2.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="badge" id="badgeBanho" hidden>0</span></span><span class="tab-rot">Montar banho</span></button>
   <button class="tab" role="tab" data-aba="comprar" aria-selected="false"><span class="tab-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.7 2.6h2.4l2.3 9.5h8.5l1.9-6.9H5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16.4" r="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.6" cy="16.4" r="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="badge" id="badge" hidden>0</span></span><span class="tab-rot">Repor</span></button>
   <button class="tab" role="tab" data-aba="diario" aria-selected="false"><span class="tab-ico"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.4h8.6L16 6.8v9.8H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.6 3.4v3.4H16M6.8 10h6.4M6.8 13h4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="badge" id="badgeDiario" hidden>0</span></span><span class="tab-rot">Diário</span></button>
 </nav>
@@ -919,9 +1097,35 @@ const DADOS = [{"n":"Abacateiro","k":"abacateiro","t":"M","o":["OXS"],"p":[["OXS
 const ORIXAS = {"EXU":"Exu","PGR":"Pomba Gira","EXM":"Exu e Pomba Gira Mirim","OXL":"Oxalá","OYA":"Oyá-Tempo/Logunã","IEM":"Iemanjá","OML":"Omulu","OXM":"Oxum","OXR":"Oxumaré","OBL":"Obaluaiyê","NAN":"Nanã","OXS":"Oxóssi","OBA":"Obá","XAN":"Xangô","EGU":"Egunitá","OGM":"Ogum","IAN":"Iansã"};
 const TRONOS = [{"c":"FE","nome":"Fé","el":"Cristal","orixas":["OXL","OYA"],"n":"1º","el2":"Cristalino (Água)","sentido":"Religiosidade","cor":"#BFD4E2"},{"c":"AMOR","nome":"Amor","el":"Mineral","orixas":["OXM","OXR"],"n":"2º","el2":"Mineral","sentido":"Concepção","cor":"#E2B65B"},{"c":"CONH","nome":"Conhecimento","el":"Vegetal","orixas":["OXS","OBA"],"n":"3º","el2":"Vegetal","sentido":"Raciocínio","cor":"#63BE72"},{"c":"JUST","nome":"Justiça","el":"Fogo","orixas":["XAN","EGU"],"n":"4º","el2":"Ígneo (Fogo)","sentido":"Direcionamento","cor":"#D95647"},{"c":"LEI","nome":"Lei","el":"Ar","orixas":["OGM","IAN"],"n":"5º","el2":"Eólico (Ar)","sentido":"Ordem","cor":"#6E8FD6"},{"c":"EVOL","nome":"Evolução","el":"Terra","orixas":["OBL","NAN"],"n":"6º","el2":"Telúrico (Terra)","sentido":"Maturidade","cor":"#A98AD8"},{"c":"GER","nome":"Geração","el":"Água","orixas":["IEM","OML"],"n":"7º","el2":"Aquático (Água)","sentido":"Estabilidade","cor":"#57B4DF"},{"c":"EXU","nome":"Esquerda","el":"Encruzilhada","orixas":["EXU","PGR","EXM"],"n":"—","el2":"Encruzilhada","sentido":"Movimento","cor":"#A8625C"}];
 const VERBOS = {"EXU":{"Q":["vitalizar","desvitalizar","escurecer","sufocar","extinguir","arrastar","atrofiar","separar","dividir","cair","cobrar","convencer","obstruir","tapar","trazer","levar","queimar","distorcer"]},"PGR":{"Q":["estimular","desestimular","desenvolver","alegrar","esterilizar","excitar","convencer","amarrar","desamarrar","trazer","levar","fazer","desfazer"]},"EXM":{"Q":["ganhar","ocultar","complicar","descomplicar","desenrolar","alegrar","ativar","fazer","desfazer"]},"OXL":{"Q":["descarregar","punir","redimir","resfriar","retificar","retrair","esterilizar","tragar","cristalizar (paralisar)","assumir (responsabilizar)"],"M":["pacificar","abrandar","amparar","compreender","clarear","conceder","congregar","homogeneizar","irradiar","perdoar","solucionar","restituir","vitalizar","vivificar","beneficiar","prover","acrescentar","construir","cristalizar (fundamentar)","começar","determinar","levantar","amadurecer","constituir"]},"OYA":{"Q":["resfriar","retornar","girar","inverter","paralisar (no tempo)","congelar","virar","voltar","puxar","esgotar"],"M":["conduzir","gostar","encontrar (ligado à fé)","levar (adiante)","fluir (no tempo)","adiantar (no tempo)","acelerar","temporizar","trazer","nivelar","graduar","eternizar"]},"IEM":{"Q":["invadir","transbordar","correr","derramar"],"M":["gerar","fluir","sustentar","avolumar"]},"OML":{"Q":["reduzir","esvaziar","paralisar","tornar pó","ceifar","definhar"],"M":["curar","extenuar","secar","abreviar"]},"OXM":{"Q":["amolecer","aprofundar","aproximar","misturar","confundir","expulsar","empedrar","estreitar","corroer (pelas águas)","granular (reduzir a grãos)"],"M":["abastar","prosperar","conceber","florescer","agregar","unir","aproximar","flexibilizar","melhorar","receber","atrair"]},"OXR":{"Q":["diluir","dissolver","descolorir","deformar"],"M":["cadenciar","colorir","renovar","rejuvenescer","restaurar","abrilhantar"]},"OBL":{"Q":["contagiar","decantar","transmutar"],"M":["flexibilizar","curar","sanar","sarar","converter"]},"NAN":{"Q":["afogar","decantar","alagar"],"M":["apaziguar","regenerar","renovar","converter","amadurecer"]},"OXS":{"Q":["identificar","dividir","amarrar (cipó)","explorar"],"M":["expandir","direcionar","propiciar","fornecer","tornar hábil","suprir","caçar","curar"]},"OBA":{"Q":["condensar","calar","engrossar","cravar","pregar","racionalizar"],"M":["aprender","concentrar","conhecer","estudar","fertilizar","saber","raciocinar"]},"XAN":{"Q":["purificar","sacudir","tremer","arder","endurecer","derreter"],"M":["equilibrar","racionalizar","reforçar","proteger","justificar"]},"EGU":{"Q":["queimar","consumir","aquecer","fundidor","esgotar","fusor"],"M":["energizar","inflamar","excitar","estimular","acalentar"]},"OGM":{"Q":["prender","conter","cortar","despedaçar","acorrentar","destruir","arrasar"],"M":["ordenar","induzir","conduzir","encaminhar","fortalecer","proceder","readaptar","recalibrar"]},"IAN":{"Q":["arrastar","arrebatar","dissipar","fulminar","removedor"],"M":["mover","movimentar","direcionar","espalhar","empurrar","agir","vibrar"]}};
+/* palavras do dia a dia que uma pessoa de fora digitaria pela intenção, não
+   pelo nome técnico do verbo — não são sinônimos linguísticos do verbo (por
+   isso ficam num dicionário à parte), só uma ponte pra sugerir o caminho certo
+   quando a busca do Herbário não acha nenhuma erva com aquele nome */
+const INTENCOES_LEIGAS = {
+  "dinheiro":"prosperar","grana":"prosperar","trabalho":"prosperar","emprego":"prosperar","negócio":"prosperar","sorte":"prosperar",
+  "amor":"atrair","paixão":"atrair","paquera":"atrair","casamento":"atrair",
+  "saúde":"curar","doença":"curar",
+  "proteção":"proteger","inveja":"proteger","olho gordo":"proteger","mau olhado":"proteger","inimigo":"proteger",
+  "limpeza":"descarregar","descarrego":"descarregar","energia ruim":"descarregar","negatividade":"descarregar",
+  "paz":"pacificar","calma":"pacificar","ansiedade":"pacificar","nervosismo":"pacificar","estresse":"pacificar",
+  "tristeza":"energizar","desânimo":"energizar","depressão":"energizar",
+  "justiça":"justificar","processo":"justificar",
+  "clareza":"clarear","confusão":"clarear","decisão":"clarear",
+  "perdão":"perdoar"
+};
+function intencaoSugerida(termoBruto){
+  const b = sacode((termoBruto||"").trim());
+  if(!b) return null;
+  const achou = Object.entries(INTENCOES_LEIGAS).find(([chave])=>{
+    const k = sacode(chave);
+    return k===b || k.includes(b) || b.includes(k);
+  });
+  return achou ? achou[1] : null;
+}
+
 /* três sinônimos por verbo, usados para a busca também encontrar o verbo
    quando a pessoa escreve uma palavra próxima em vez do termo exato */
-const SINONIMOS_VERBO = {"abastar":["fartar","suprir","abastecer"],"abrandar":["suavizar","aliviar","amenizar"],"abreviar":["encurtar","resumir","apressar"],"abrilhantar":["realçar","valorizar","iluminar"],"acalentar":["confortar","aquietar","ninar"],"acelerar":["apressar","agilizar","avançar"],"acorrentar":["prender","algemar","atar"],"acrescentar":["somar","adicionar","aumentar"],"adiantar (no tempo)":["antecipar","apressar","avançar"],"afogar":["submergir","sufocar","imergir"],"agir":["atuar","fazer","proceder"],"agregar":["juntar","unir","reunir"],"alagar":["inundar","encharcar","submergir"],"alegrar":["animar","contentar","iluminar"],"amadurecer":["desenvolver","evoluir","sazonar"],"amarrar":["atar","prender","laçar"],"amarrar (cipó)":["enlaçar","envolver","atar"],"amolecer":["abrandar","suavizar","afrouxar"],"amparar":["acolher","apoiar","proteger"],"apaziguar":["acalmar","serenar","pacificar"],"aprender":["assimilar","absorver","entender"],"aprofundar":["intensificar","adensar","penetrar"],"aproximar":["achegar","unir","juntar"],"aquecer":["esquentar","avivar","acalorar"],"arder":["queimar","abrasar","incendiar"],"arrasar":["destruir","devastar","demolir"],"arrastar":["puxar","rebocar","tracionar"],"arrebatar":["roubar","tomar","arrancar"],"assumir (responsabilizar)":["encarar","aceitar","responder"],"ativar":["acionar","ligar","estimular"],"atrair":["puxar","chamar","seduzir"],"atrofiar":["enfraquecer","definhar","murchar"],"avolumar":["aumentar","engrossar","inchar"],"beneficiar":["favorecer","ajudar","contemplar"],"cadenciar":["ritmar","compassar","regular"],"cair":["despencar","tombar","baixar"],"calar":["silenciar","emudecer","abafar"],"caçar":["buscar","perseguir","procurar"],"ceifar":["colher","cortar","eliminar"],"clarear":["iluminar","esclarecer","aclarar"],"cobrar":["exigir","requerer","reclamar"],"colorir":["tingir","matizar","pintar"],"começar":["iniciar","principiar","abrir"],"complicar":["dificultar","embaraçar","atrapalhar"],"compreender":["entender","captar","perceber"],"conceber":["criar","gerar","idealizar"],"conceder":["dar","permitir","oferecer"],"concentrar":["focar","centralizar","reunir"],"condensar":["concentrar","adensar","comprimir"],"conduzir":["guiar","direcionar","levar"],"confundir":["misturar","embaralhar","complicar"],"congelar":["paralisar","gelar","estagnar"],"congregar":["reunir","unir","juntar"],"conhecer":["saber","entender","reconhecer"],"constituir":["formar","compor","estabelecer"],"construir":["edificar","erguer","formar"],"consumir":["gastar","esgotar","devorar"],"contagiar":["transmitir","infectar","passar"],"conter":["segurar","reter","controlar"],"convencer":["persuadir","influenciar","aconselhar"],"converter":["transformar","mudar","alterar"],"correr":["fluir","escorrer","deslizar"],"corroer (pelas águas)":["desgastar","consumir","minar"],"cortar":["separar","dividir","romper"],"cravar":["fixar","fincar","prender"],"cristalizar (fundamentar)":["firmar","consolidar","fixar"],"cristalizar (paralisar)":["travar","imobilizar","congelar"],"curar":["sarar","tratar","restabelecer"],"decantar":["purificar","filtrar","depurar"],"definhar":["enfraquecer","murchar","consumir"],"deformar":["distorcer","desfigurar","alterar"],"derramar":["verter","espalhar","entornar"],"derreter":["fundir","liquefazer","dissolver"],"desamarrar":["soltar","liberar","desatar"],"descarregar":["aliviar","esvaziar","limpar"],"descolorir":["desbotar","clarear","esmaecer"],"descomplicar":["simplificar","facilitar","desembaraçar"],"desenrolar":["desenvolver","resolver","desfazer"],"desenvolver":["crescer","evoluir","expandir"],"desestimular":["desmotivar","desanimar","desincentivar"],"desfazer":["desmanchar","desmontar","anular"],"despedaçar":["quebrar","estilhaçar","romper"],"destruir":["arrasar","demolir","aniquilar"],"desvitalizar":["enfraquecer","esgotar","esvaziar"],"determinar":["decidir","definir","estabelecer"],"diluir":["dissolver","misturar","suavizar"],"direcionar":["guiar","orientar","encaminhar"],"dissipar":["espalhar","desfazer","esvaecer"],"dissolver":["desfazer","diluir","derreter"],"distorcer":["deformar","alterar","torcer"],"dividir":["separar","repartir","fracionar"],"empedrar":["endurecer","solidificar","travar"],"empurrar":["impelir","forçar","mover"],"encaminhar":["direcionar","orientar","guiar"],"encontrar (ligado à fé)":["achar","descobrir","reencontrar"],"endurecer":["solidificar","enrijecer","firmar"],"energizar":["vitalizar","revigorar","animar"],"engrossar":["espessar","aumentar","avolumar"],"equilibrar":["balancear","harmonizar","estabilizar"],"escurecer":["obscurecer","sombrear","apagar"],"esgotar":["exaurir","consumir","cansar"],"espalhar":["difundir","dispersar","distribuir"],"esterilizar":["purificar","limpar","higienizar"],"estimular":["incentivar","motivar","animar"],"estreitar":["apertar","encurtar","aproximar"],"estudar":["analisar","examinar","investigar"],"esvaziar":["descarregar","drenar","desocupar"],"eternizar":["perpetuar","imortalizar","prolongar"],"excitar":["estimular","animar","agitar"],"expandir":["ampliar","alargar","crescer"],"explorar":["investigar","sondar","examinar"],"expulsar":["afastar","banir","remover"],"extenuar":["cansar","esgotar","debilitar"],"extinguir":["apagar","eliminar","acabar"],"fazer":["realizar","executar","produzir"],"fertilizar":["adubar","enriquecer","nutrir"],"flexibilizar":["abrandar","suavizar","adaptar"],"florescer":["desabrochar","brotar","prosperar"],"fluir":["correr","escorrer","deslizar"],"fluir (no tempo)":["passar","decorrer","transcorrer"],"fornecer":["suprir","prover","oferecer"],"fortalecer":["reforçar","robustecer","firmar"],"fulminar":["abater","destruir","atingir"],"fundidor":["fusor","derretedor","liquefator"],"fusor":["fundidor","derretedor","liquefator"],"ganhar":["conquistar","obter","vencer"],"gerar":["criar","produzir","originar"],"girar":["rodar","virar","rotacionar"],"gostar":["apreciar","estimar","simpatizar"],"graduar":["ajustar","regular","escalonar"],"granular (reduzir a grãos)":["triturar","moer","esmigalhar"],"homogeneizar":["uniformizar","misturar","igualar"],"identificar":["reconhecer","distinguir","apontar"],"induzir":["levar","instigar","provocar"],"inflamar":["acender","incendiar","excitar"],"invadir":["ocupar","tomar","avançar"],"inverter":["trocar","virar","reverter"],"irradiar":["emanar","difundir","espalhar"],"justificar":["explicar","fundamentar","defender"],"levantar":["erguer","elevar","alçar"],"levar":["carregar","conduzir","transportar"],"levar (adiante)":["prosseguir","continuar","avançar"],"melhorar":["aprimorar","aperfeiçoar","evoluir"],"misturar":["combinar","mesclar","juntar"],"mover":["deslocar","mexer","transportar"],"movimentar":["agitar","mexer","ativar"],"nivelar":["igualar","equiparar","ajustar"],"obstruir":["bloquear","impedir","tapar"],"ocultar":["esconder","encobrir","disfarçar"],"ordenar":["organizar","arrumar","mandar"],"pacificar":["acalmar","apaziguar","serenar"],"paralisar":["travar","imobilizar","estagnar"],"paralisar (no tempo)":["congelar","suspender","estagnar"],"perdoar":["desculpar","absolver","relevar"],"pregar":["fixar","cravar","anunciar"],"prender":["segurar","aprisionar","capturar"],"proceder":["agir","atuar","seguir"],"propiciar":["proporcionar","favorecer","facilitar"],"prosperar":["progredir","crescer","florescer"],"proteger":["defender","resguardar","amparar"],"prover":["fornecer","suprir","abastecer"],"punir":["castigar","penalizar","corrigir"],"purificar":["limpar","depurar","higienizar"],"puxar":["tracionar","arrastar","atrair"],"queimar":["abrasar","incendiar","arder"],"raciocinar":["pensar","refletir","analisar"],"racionalizar":["explicar","justificar","organizar"],"readaptar":["reajustar","adequar","reformar"],"recalibrar":["reajustar","corrigir","reequilibrar"],"receber":["acolher","aceitar","obter"],"redimir":["resgatar","salvar","libertar"],"reduzir":["diminuir","encolher","minimizar"],"reforçar":["fortalecer","robustecer","firmar"],"regenerar":["renovar","restaurar","recuperar"],"rejuvenescer":["renovar","revigorar","restaurar"],"removedor":["extrator","tirador","eliminador"],"renovar":["restaurar","revigorar","atualizar"],"resfriar":["esfriar","arrefecer","gelar"],"restaurar":["recuperar","renovar","reparar"],"restituir":["devolver","repor","reembolsar"],"retificar":["corrigir","ajustar","consertar"],"retornar":["voltar","regressar","retroceder"],"retrair":["encolher","recuar","contrair"],"saber":["conhecer","entender","compreender"],"sacudir":["agitar","balançar","chacoalhar"],"sanar":["curar","resolver","corrigir"],"sarar":["curar","cicatrizar","restabelecer"],"secar":["ressecar","desidratar","murchar"],"separar":["dividir","afastar","apartar"],"solucionar":["resolver","sanar","remediar"],"sufocar":["abafar","asfixiar","oprimir"],"suprir":["fornecer","abastecer","prover"],"sustentar":["manter","apoiar","segurar"],"tapar":["cobrir","obstruir","fechar"],"temporizar":["adiar","procrastinar","protelar"],"tornar hábil":["capacitar","habilitar","preparar"],"tornar pó":["triturar","esfarelar","pulverizar"],"tragar":["engolir","absorver","consumir"],"transbordar":["extravasar","derramar","encher"],"transmutar":["transformar","converter","mudar"],"trazer":["aproximar","conduzir","apresentar"],"tremer":["vibrar","estremecer","oscilar"],"unir":["juntar","reunir","ligar"],"vibrar":["tremer","oscilar","ressoar"],"virar":["girar","voltar","inverter"],"vitalizar":["energizar","revigorar","animar"],"vivificar":["animar","revigorar","energizar"],"voltar":["retornar","regressar","reverter"]};
+const SINONIMOS_VERBO ={"abastar":["fartar","suprir","abastecer"],"abrandar":["suavizar","aliviar","amenizar"],"abreviar":["encurtar","resumir","apressar"],"abrilhantar":["realçar","valorizar","iluminar"],"acalentar":["confortar","aquietar","ninar"],"acelerar":["apressar","agilizar","avançar"],"acorrentar":["prender","algemar","atar"],"acrescentar":["somar","adicionar","aumentar"],"adiantar (no tempo)":["antecipar","apressar","avançar"],"afogar":["submergir","sufocar","imergir"],"agir":["atuar","fazer","proceder"],"agregar":["juntar","unir","reunir"],"alagar":["inundar","encharcar","submergir"],"alegrar":["animar","contentar","iluminar"],"amadurecer":["desenvolver","evoluir","sazonar"],"amarrar":["atar","prender","laçar"],"amarrar (cipó)":["enlaçar","envolver","atar"],"amolecer":["abrandar","suavizar","afrouxar"],"amparar":["acolher","apoiar","proteger"],"apaziguar":["acalmar","serenar","pacificar"],"aprender":["assimilar","absorver","entender"],"aprofundar":["intensificar","adensar","penetrar"],"aproximar":["achegar","unir","juntar"],"aquecer":["esquentar","avivar","acalorar"],"arder":["queimar","abrasar","incendiar"],"arrasar":["destruir","devastar","demolir"],"arrastar":["puxar","rebocar","tracionar"],"arrebatar":["roubar","tomar","arrancar"],"assumir (responsabilizar)":["encarar","aceitar","responder"],"ativar":["acionar","ligar","estimular"],"atrair":["puxar","chamar","seduzir"],"atrofiar":["enfraquecer","definhar","murchar"],"avolumar":["aumentar","engrossar","inchar"],"beneficiar":["favorecer","ajudar","contemplar"],"cadenciar":["ritmar","compassar","regular"],"cair":["despencar","tombar","baixar"],"calar":["silenciar","emudecer","abafar"],"caçar":["buscar","perseguir","procurar"],"ceifar":["colher","cortar","eliminar"],"clarear":["iluminar","esclarecer","aclarar"],"cobrar":["exigir","requerer","reclamar"],"colorir":["tingir","matizar","pintar"],"começar":["iniciar","principiar","abrir"],"complicar":["dificultar","embaraçar","atrapalhar"],"compreender":["entender","captar","perceber"],"conceber":["criar","gerar","idealizar"],"conceder":["dar","permitir","oferecer"],"concentrar":["focar","centralizar","reunir"],"condensar":["concentrar","adensar","comprimir"],"conduzir":["guiar","direcionar","levar"],"confundir":["misturar","embaralhar","complicar"],"congelar":["paralisar","gelar","estagnar"],"congregar":["reunir","unir","juntar"],"conhecer":["saber","entender","reconhecer"],"constituir":["formar","compor","estabelecer"],"construir":["edificar","erguer","formar"],"consumir":["gastar","esgotar","devorar"],"contagiar":["transmitir","infectar","passar"],"conter":["segurar","reter","controlar"],"convencer":["persuadir","influenciar","aconselhar"],"converter":["transformar","mudar","alterar"],"correr":["fluir","escorrer","deslizar"],"corroer (pelas águas)":["desgastar","consumir","minar"],"cortar":["separar","dividir","romper"],"cravar":["fixar","fincar","prender"],"cristalizar (fundamentar)":["firmar","consolidar","fixar"],"cristalizar (paralisar)":["travar","imobilizar","congelar"],"curar":["sarar","tratar","restabelecer"],"decantar":["purificar","filtrar","depurar"],"definhar":["enfraquecer","murchar","consumir"],"deformar":["distorcer","desfigurar","alterar"],"derramar":["verter","espalhar","entornar"],"derreter":["fundir","liquefazer","dissolver"],"desamarrar":["soltar","liberar","desatar"],"descarregar":["aliviar","esvaziar","limpar"],"descolorir":["desbotar","clarear","esmaecer"],"descomplicar":["simplificar","facilitar","desembaraçar"],"desenrolar":["desenvolver","resolver","desfazer"],"desenvolver":["crescer","evoluir","expandir"],"desestimular":["desmotivar","desanimar","desincentivar"],"desfazer":["desmanchar","desmontar","anular"],"despedaçar":["quebrar","estilhaçar","romper"],"destruir":["arrasar","demolir","aniquilar"],"desvitalizar":["enfraquecer","esgotar","esvaziar"],"determinar":["decidir","definir","estabelecer"],"diluir":["dissolver","misturar","suavizar"],"direcionar":["guiar","orientar","encaminhar"],"dissipar":["espalhar","desfazer","esvaecer"],"dissolver":["desfazer","diluir","derreter"],"distorcer":["deformar","alterar","torcer"],"dividir":["separar","repartir","fracionar"],"empedrar":["endurecer","solidificar","travar"],"empurrar":["impelir","forçar","mover"],"encaminhar":["direcionar","orientar","guiar"],"encontrar (ligado à fé)":["achar","descobrir","reencontrar"],"endurecer":["solidificar","enrijecer","firmar"],"energizar":["vitalizar","revigorar","animar"],"engrossar":["espessar","aumentar","avolumar"],"equilibrar":["balancear","harmonizar","estabilizar"],"escurecer":["obscurecer","sombrear","apagar"],"esgotar":["exaurir","consumir","cansar"],"espalhar":["difundir","dispersar","distribuir"],"esterilizar":["purificar","limpar","higienizar"],"estimular":["incentivar","motivar","animar"],"estreitar":["apertar","encurtar","aproximar"],"estudar":["analisar","examinar","investigar"],"esvaziar":["descarregar","drenar","desocupar"],"eternizar":["perpetuar","imortalizar","prolongar"],"excitar":["estimular","animar","agitar"],"expandir":["ampliar","alargar","crescer"],"explorar":["investigar","sondar","examinar"],"expulsar":["afastar","banir","remover"],"extenuar":["cansar","esgotar","debilitar"],"extinguir":["apagar","eliminar","acabar"],"fazer":["realizar","executar","produzir"],"fertilizar":["adubar","enriquecer","nutrir"],"flexibilizar":["abrandar","suavizar","adaptar"],"florescer":["desabrochar","brotar","prosperar"],"fluir":["correr","escorrer","deslizar"],"fluir (no tempo)":["passar","decorrer","transcorrer"],"fornecer":["suprir","prover","oferecer"],"fortalecer":["reforçar","robustecer","firmar"],"fulminar":["abater","destruir","atingir"],"fundidor":["fusor","derretedor","liquefator"],"fusor":["fundidor","derretedor","liquefator"],"ganhar":["conquistar","obter","vencer"],"gerar":["criar","produzir","originar"],"girar":["rodar","virar","rotacionar"],"gostar":["apreciar","estimar","simpatizar"],"graduar":["ajustar","regular","escalonar"],"granular (reduzir a grãos)":["triturar","moer","esmigalhar"],"homogeneizar":["uniformizar","misturar","igualar"],"identificar":["reconhecer","distinguir","apontar"],"induzir":["levar","instigar","provocar"],"inflamar":["acender","incendiar","excitar"],"invadir":["ocupar","tomar","avançar"],"inverter":["trocar","virar","reverter"],"irradiar":["emanar","difundir","espalhar"],"justificar":["explicar","fundamentar","defender"],"levantar":["erguer","elevar","alçar"],"levar":["carregar","conduzir","transportar"],"levar (adiante)":["prosseguir","continuar","avançar"],"melhorar":["aprimorar","aperfeiçoar","evoluir"],"misturar":["combinar","mesclar","juntar"],"mover":["deslocar","mexer","transportar"],"movimentar":["agitar","mexer","ativar"],"nivelar":["igualar","equiparar","ajustar"],"obstruir":["bloquear","impedir","tapar"],"ocultar":["esconder","encobrir","disfarçar"],"ordenar":["organizar","arrumar","mandar"],"pacificar":["acalmar","apaziguar","serenar"],"paralisar":["travar","imobilizar","estagnar"],"paralisar (no tempo)":["congelar","suspender","estagnar"],"perdoar":["desculpar","absolver","relevar"],"pregar":["fixar","cravar","anunciar"],"prender":["segurar","aprisionar","capturar"],"proceder":["agir","atuar","seguir"],"propiciar":["proporcionar","favorecer","facilitar"],"prosperar":["progredir","crescer","florescer"],"proteger":["defender","resguardar","amparar"],"prover":["fornecer","suprir","abastecer"],"punir":["castigar","penalizar","corrigir"],"purificar":["limpar","depurar","higienizar"],"puxar":["tracionar","arrastar","atrair"],"queimar":["abrasar","incendiar","arder"],"raciocinar":["pensar","refletir","analisar"],"racionalizar":["explicar","justificar","organizar"],"readaptar":["reajustar","adequar","reformar"],"recalibrar":["reajustar","corrigir","reequilibrar"],"receber":["acolher","aceitar","obter"],"redimir":["resgatar","salvar","libertar"],"reduzir":["diminuir","encolher","minimizar"],"reforçar":["fortalecer","robustecer","firmar"],"regenerar":["renovar","restaurar","recuperar"],"rejuvenescer":["renovar","revigorar","restaurar"],"removedor":["extrator","tirador","eliminador"],"renovar":["restaurar","revigorar","atualizar"],"resfriar":["esfriar","arrefecer","gelar"],"restaurar":["recuperar","renovar","reparar"],"restituir":["devolver","repor","reembolsar"],"retificar":["corrigir","ajustar","consertar"],"retornar":["voltar","regressar","retroceder"],"retrair":["encolher","recuar","contrair"],"saber":["conhecer","entender","compreender"],"sacudir":["agitar","balançar","chacoalhar"],"sanar":["curar","resolver","corrigir"],"sarar":["curar","cicatrizar","restabelecer"],"secar":["ressecar","desidratar","murchar"],"separar":["dividir","afastar","apartar"],"solucionar":["resolver","sanar","remediar"],"sufocar":["abafar","asfixiar","oprimir"],"suprir":["fornecer","abastecer","prover"],"sustentar":["manter","apoiar","segurar"],"tapar":["cobrir","obstruir","fechar"],"temporizar":["adiar","procrastinar","protelar"],"tornar hábil":["capacitar","habilitar","preparar"],"tornar pó":["triturar","esfarelar","pulverizar"],"tragar":["engolir","absorver","consumir"],"transbordar":["extravasar","derramar","encher"],"transmutar":["transformar","converter","mudar"],"trazer":["aproximar","conduzir","apresentar"],"tremer":["vibrar","estremecer","oscilar"],"unir":["juntar","reunir","ligar"],"vibrar":["tremer","oscilar","ressoar"],"virar":["girar","voltar","inverter"],"vitalizar":["energizar","revigorar","animar"],"vivificar":["animar","revigorar","energizar"],"voltar":["retornar","regressar","reverter"]};
 const sinonimosDe = v => SINONIMOS_VERBO[v] || [];
 
 /* ---------- biblioteca de ícones ---------- */
@@ -976,11 +1180,21 @@ const rgba = (hex, a) => "rgba("+parseInt(hex.slice(1,3),16)+","+parseInt(hex.sl
   +","+parseInt(hex.slice(5,7),16)+","+a+")";
 
 const CHAVE = "ervas:estoque";
-const CHAVE_ANTIGA = "estoque_ervas_cabana_v1";
 
-let estado = {status:{}, notas:{}, banho:[], favoritas:[], alergias:[], verbos:[], receitas:[], verbosProprios:{}, ervasProprias:[], ocultarBeta:false, alvo:7, alvoV:3, atualizado:null};
-let aba = "estoque", filtro = "todas", busca = "", pendente = null, salvoOk = null;
+let estado = {status:{}, notas:{}, banho:[], favoritas:[], alergias:[], verbos:[], receitas:[], entradas:[], verbosProprios:{}, ervasProprias:[], ocultarBeta:false, alvo:7, alvoV:3, atualizado:null, nomeCasa:"", diarioPin:""};
+let aba = "estoque", filtro = "todas", busca = "", pendente = null, salvoOk = null, editandoNome = false;
+let buscaDiario = "", filtroDiario = "todos";   // "todos" | "banhos" | "ervas"
+let vibraDiario = null;         // {tipo:"orixa"|"trono"|"verbo", valor:cod} — recorte por vibração no diário
+let diarioDesbloqueado = false; // some ao recarregar a página; PIN é só uma trava leve, não segurança real
+const HUMORES = [["mal","😞","mal"],["neutro","😐","neutro"],["bem","🙂","bem"],["otimo","✨","ótimo"]];
 let temperatura = "", soFavoritas = false;
+
+/* ---------- onboarding da splash: passos curtos, dá pra pular a qualquer momento ---------- */
+let onboardingPasso = 0;
+const ONBOARDING = [
+  {titulo:"Oi! Este é um modelo<br>exclusivo para testes.",
+   corpo:"Algumas coisas ainda vão mudar de lugar. O que você marcar fica gravado neste aparelho — e não se perde quando o herbário for atualizado."},
+];
 const selTronos = new Set(), selOrixas = new Set();   // filtros vibratórios (vários ao mesmo tempo)
 
 /* ---------- persistência ---------- */
@@ -1000,14 +1214,41 @@ function aplicar(txt){
   estado.favoritas  = Array.isArray(d.favoritas) ? d.favoritas : [];
   estado.alergias   = Array.isArray(d.alergias) ? d.alergias : [];
   estado.verbos     = Array.isArray(d.verbos) ? d.verbos : [];
-  estado.receitas   = Array.isArray(d.receitas) ? d.receitas : [];
-  estado.verbosProprios = (d.verbosProprios && typeof d.verbosProprios==="object") ? d.verbosProprios : {};
+  estado.receitas   = Array.isArray(d.receitas) ? d.receitas.filter(x=>x && typeof x==="object").map(x=>({
+    data: typeof x.data==="string" ? x.data : "",
+    verbos: Array.isArray(x.verbos) ? x.verbos.filter(v=>typeof v==="string") : [],
+    ervas: Array.isArray(x.ervas) ? x.ervas.filter(n=>typeof n==="string") : [],
+    nota: typeof x.nota==="string" ? x.nota : "",
+    humorAntes: typeof x.humorAntes==="string" ? x.humorAntes : "",
+    humorDepois: typeof x.humorDepois==="string" ? x.humorDepois : ""
+  })) : [];
+  estado.entradas   = Array.isArray(d.entradas) ? d.entradas.filter(x=>x && typeof x==="object" && typeof x.texto==="string").map(x=>({
+    data: typeof x.data==="string" ? x.data : "",
+    texto: x.texto,
+    humor: typeof x.humor==="string" ? x.humor : ""
+  })) : [];
+  /* textos vindos de arquivo/código restaurado passam pela mesma limpeza da digitação */
+  const limpaLista = a => Array.isArray(a) ? a.filter(v=>typeof v==="string").map(textoLivre).filter(Boolean) : [];
+  estado.verbos = limpaLista(estado.verbos);
+  estado.verbosProprios = {};
+  if(d.verbosProprios && typeof d.verbosProprios==="object"){
+    Object.keys(d.verbosProprios).forEach(cod=>{
+      const temps = d.verbosProprios[cod];
+      if(!temps || typeof temps!=="object") return;
+      estado.verbosProprios[cod] = {};
+      Object.keys(temps).forEach(t=>{ estado.verbosProprios[cod][t] = limpaLista(temps[t]); });
+    });
+  }
   estado.ervasProprias = Array.isArray(d.ervasProprias) ? d.ervasProprias.filter(x=>
-    x && typeof x.n==="string" && typeof x.k==="string" && Array.isArray(x.o) && Array.isArray(x.p)) : [];
+    x && typeof x.n==="string" && typeof x.k==="string" && Array.isArray(x.o) && Array.isArray(x.p))
+    .map(x=>Object.assign({}, x, {n: textoLivre(x.n), k: textoLivre(x.k)})).filter(x=>x.n) : [];
   estado.ocultarBeta = !!d.ocultarBeta;
   estado.alvoV      = [1,3,5,7].includes(d.alvoV) ? d.alvoV : 3;
   estado.alvo       = [1,3,5,7].includes(d.alvo) ? d.alvo : 7;
   estado.atualizado = d.atualizado || null;
+  estado.nomeCasa   = typeof d.nomeCasa === "string" ? d.nomeCasa.trim() : "";
+  estado.diarioPin  = typeof d.diarioPin === "string" ? d.diarioPin : "";
+  diarioDesbloqueado = false; /* qualquer restauração de código pede o PIN de novo */
   reconstruirIndices();
 }
 
@@ -1024,9 +1265,6 @@ const COFRES = [
   { nome:"sessão",
     ler:  ()=> window.sessionStorage.getItem(CHAVE),
     grav: v => window.sessionStorage.setItem(CHAVE, v) },
-  { nome:"aplicativo",
-    ler:  async()=>{ const r = await window.storage.get(CHAVE, false); return r && r.value; },
-    grav: async v => { await window.storage.set(CHAVE, v, false); } },
 ];
 let cofre = null;
 
@@ -1039,6 +1277,7 @@ async function carregar(){
   }
   if(!cofre) await testarCofres();
   if(estado.ocultarBeta) document.getElementById("splash").hidden = true;
+  renderSplash();
   render();
 }
 
@@ -1133,7 +1372,7 @@ function reconstruirVerbos(){
 reconstruirVerbos();
 function reconstruirIndices(){ reconstruirErvas(); reconstruirIDX(); reconstruirVerbos(); }
 const verboDaCasa = v => !!VERBO_ORIGEM[v];
-let vBusca = "", vTrono = null, soTenho = false, verMais = false, novoVerboBloco = null, novaErva = null;
+let vBusca = "", vTrono = null, novoVerboBloco = null, novaErva = null;
 
 const nivelDe = n => estado.status[n] || 0;
 const ICONE = {
@@ -1214,7 +1453,7 @@ function linha(e){
   info.onclick = ()=>abrirFicha(e);
   const cab = document.createElement("div"); cab.className="cab";
   const nome = document.createElement("div"); nome.className="nome";
-  nome.innerHTML = e.n + (e.propria ? '<i class="tag-propria">própria</i>' : "");
+  nome.innerHTML = escaparHTML(e.n) + (e.propria ? '<i class="tag-propria">própria</i>' : "");
   const sub = document.createElement("div"); sub.className="sub";
   const temp = e.t.split("").map(t=>'<i class="tp '+(t==="Q"?"q":"m")+'">'
       + sv(t==="Q"?D.chama:D.folha,"ico-sm") + (t==="Q"?"quente":"morna") + '</i>').join("");
@@ -1309,8 +1548,21 @@ function telaEstoque(alvo){
   const lista = filtrada();
   if(!lista.length){
     alvo.innerHTML = '<div class="vazio"><div class="vazioIco">'+sv(D.lupa,"ico-lg")+'</div><strong>Nenhuma erva aqui</strong>'
-      + '<span>Nenhuma erva combina os filtros ativos. Toque em <b>limpar</b> ou ajuste a busca.</span></div>';
+      + '<span>Nenhuma erva combina com os filtros ativos. Toque em <b>limpar</b> ou ajuste a busca.</span></div>';
     if(busca.trim()){
+      const achado = buscarIntencao(busca)[0];
+      const verbo = achado ? achado.verbo : intencaoSugerida(busca);
+      if(verbo){
+        const sug = document.createElement("button"); sug.className="v-novo intencao-sugestao";
+        sug.innerHTML = sv(D.raio,"ico-sm")+'<span>Isso parece uma intenção — ver ervas para <b>'+verbo+'</b> na aba Montar banho</span>';
+        sug.onclick = ()=>{
+          alternaVerbo(verbo);
+          vBusca = ""; passo = 1; modoBanho = "intencao";
+          irPara("banho");
+          render();
+        };
+        alvo.appendChild(sug);
+      }
       const nb = document.createElement("button"); nb.className="v-novo"; nb.id="btnNovaErvaVazio";
       nb.innerHTML = sv(D.mais,"ico-sm")+'Cadastrar <b>'+textoLivre(busca)+'</b> como erva própria';
       alvo.appendChild(nb);
@@ -1415,22 +1667,19 @@ function telaComprar(alvo){
 
 
 /* ---------- ficha de leitura: verbos atuantes ---------- */
-function tronoDe(cod){ return TRONOS.find(t=>t.orixas.includes(cod)); }
-function corDe(cod){ const t = tronoDe(cod); return (t && COR_TRONO[t.c]) || "#9B9288"; }
-
 function abrirFicha(e){
   const c = document.getElementById("fichaCorpo");
   const nv = nivelDe(e.n);
   const ICONE_EST = {3:D.visto,2:D.aviso,1:D.carrinho,0:D.circulo};
   const estadoTxt = {3:"tenho no herbário",2:"acabando",1:"a repor"}[nv];
 
-  let html = '<div class="ficha-cab"><h3>'+e.n+(e.propria?'<i class="tag-propria tag-propria-titulo">própria</i>':'')+'</h3>'
+  let html = '<div class="ficha-cab"><h3>'+escaparHTML(e.n)+(e.propria?'<i class="tag-propria tag-propria-titulo">própria</i>':'')+'</h3>'
     + (estadoTxt ? '<p class="ficha-est est-'+nv+'">'+sv(ICONE_EST[nv],"ico-sm")+estadoTxt+'</p>' : '')
     + (temAlergia(e.n) ? '<p class="ficha-alerg">'+sv(D.proibido,"ico-sm")+'Você marcou alergia a esta erva</p>' : '')
     + '</div>';
 
   e.p.forEach(([cod, t])=>{
-    const tr = tronoDe(cod);
+    const tr = tronoDeOrixa(cod);
     const verbos = verbosDe(cod, t);
     const cor = corOrixa(cod);
     const chaveBloco = cod+"|"+t;
@@ -1462,12 +1711,13 @@ function abrirFicha(e){
     + sv(D.coracao) + (ehFavorita(e.n)?"TIRAR DAS PREFERIDAS":"ACRESCENTAR ÀS PREFERIDAS") + '</button>'
     + '</div>'
     + '<div class="ficha-nota">'
+    + '<button class="alerg-topo" id="fAlerg" aria-pressed="'+temAlergia(e.n)+'">'
+    + sv(D.proibido)
+    + '<span>'+(temAlergia(e.n)?"Marcada como alergia":"Marcar alergia")+'</span></button>'
     + '<h5>'+sv(D.nota,"ico-sm")+'Minhas anotações</h5>'
     + '<p class="nota-dica">Fundamento recebido, onde encontrar a erva, preço, forma de uso.</p>'
     + '<textarea id="fNota" rows="5" placeholder="Escreva aqui…"></textarea>'
-    + '<button class="alerg" id="fAlerg" aria-pressed="'+temAlergia(e.n)+'">'
-    + sv(D.proibido,"ico-sm")
-    + '<span>'+(temAlergia(e.n)?"Marcada como alergia":"Marcar alergia")+'</span></button>'
+    + '<button class="btn btn-sec" id="fNotaSalvar">'+sv(D.nota,"ico-sm")+'Salvar anotação</button>'
     + '</div>';
 
   html += '<p class="ficha-pe">'+sv(D.aviso)+'<span>Os verbos são da coluna do orixá na temperatura em que a erva aparece — '
@@ -1518,12 +1768,30 @@ function abrirFicha(e){
   liga("fAlerg", ()=>{ alternaAlergia(e.n); abrirFicha(e); render(); });
 
   const ta = document.getElementById("fNota");
+  const btnNota = document.getElementById("fNotaSalvar");
   if(ta){
     ta.value = estado.notas[e.n] || "";
     ta.oninput = ()=>{
       const v = ta.value;
       if(v.trim()) estado.notas[e.n] = v; else delete estado.notas[e.n];
       salvar();
+    };
+  }
+  if(ta && btnNota){
+    btnNota.dataset.modo = "salvar";
+    btnNota.innerHTML = sv(D.nota,"ico-sm")+"Salvar anotação";
+    btnNota.onclick = ()=>{
+      if(btnNota.dataset.modo==="salvar"){
+        const v = ta.value;
+        if(v.trim()) estado.notas[e.n] = v; else delete estado.notas[e.n];
+        salvar();
+        btnNota.dataset.modo = "ver";
+        btnNota.innerHTML = sv(D.nota,"ico-sm")+"Ver anotações";
+        toast("Anotação salva ✨", "add");
+      } else {
+        fecharFicha();
+        irPara("diario");
+      }
     };
   }
 
@@ -1718,9 +1986,23 @@ function atualizarBotao(){
         l=document.getElementById("limpar");
   const nomes = [...selTronos].map(c=>TRONOS.find(x=>x.c===c).nome)
                 .concat([...selOrixas].map(c=>ORIXAS[c]||c));
-  if(!nomes.length){ t.textContent="Trono / Orixá"; b.dataset.ativo="0"; l.hidden=true; return; }
+  if(!nomes.length){
+    t.textContent="Trono / Orixá"; b.dataset.ativo="0"; l.hidden=true;
+    b.style.background=""; b.style.color="";
+    return;
+  }
   t.textContent = nomes.length<=2 ? nomes.join(" + ") : nomes.length+" recortes";
   b.dataset.ativo="1"; l.hidden=false;
+
+  /* com um único trono/orixá escolhido, o botão usa a cor exata dele — com
+     vários ao mesmo tempo, um botão não pode ser várias cores, então volta
+     pro verde genérico de "tem recorte ativo" (definido no CSS) */
+  if(selTronos.size + selOrixas.size === 1){
+    const cor = selTronos.size ? COR_TRONO[[...selTronos][0]] : corOrixa([...selOrixas][0]);
+    b.style.background = cor; b.style.color = "#1A1917";
+  } else {
+    b.style.background = ""; b.style.color = "";
+  }
 }
 function limparVibra(){
   if(aba==="estoque"){ filtro="todas"; temperatura=""; soFavoritas=false; }
@@ -1730,13 +2012,87 @@ function limparVibra(){
   if(!document.getElementById("sheet").hidden){ pintarTronos(); pintarFiltrosBasicos(); atualizarFiltrosUX(); }
 }
 
+/* ---------- relatório em PDF: estoque + anotações, via impressão do navegador ---------- */
+function gerarRelatorioPDF(){
+  const grupos = [[3,"Tenho"],[2,"Acabando"],[1,"A repor"]];
+  const blocosEstoque = grupos.map(([nv,rotulo])=>{
+    const lista = DADOS_TOTAL.filter(e=>nivelDe(e.n)===nv).sort((a,b)=>a.k.localeCompare(b.k));
+    if(!lista.length) return "";
+    return "<h3>"+rotulo+" ("+lista.length+")</h3><ul>"
+      + lista.map(e=>"<li>"+escaparHTML(e.n)+" — "
+        + e.t.split("").map(t=>t==="Q"?"quente":"morna").join("/")
+        + " · " + e.o.map(c=>ORIXAS[c]||c).join(", ") + "</li>").join("")
+      + "</ul>";
+  }).join("");
+
+  const anotadas = DADOS_TOTAL.filter(e=>estado.notas[e.n]).sort((a,b)=>a.k.localeCompare(b.k));
+  const blocoNotas = anotadas.length
+    ? "<ul class='rel-notas'>" + anotadas.map(e=>
+        "<li><b>"+escaparHTML(e.n)+"</b><p>"+escaparHTML(estado.notas[e.n])+"</p></li>").join("") + "</ul>"
+    : "<p>Nenhuma anotação registrada ainda.</p>";
+
+  const humorTxt = id => { const h = HUMORES.find(x=>x[0]===id); return h ? h[2] : ""; };
+
+  const receitasOrdenadas = [...estado.receitas].sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+  const blocoBanhos = receitasOrdenadas.length
+    ? "<ul class='rel-notas'>" + receitasOrdenadas.map(r=>{
+        const data = r.data ? r.data.split("-").reverse().join("/") : "";
+        const humor = (r.humorAntes || r.humorDepois)
+          ? " — "+(r.humorAntes?humorTxt(r.humorAntes):"")+(r.humorAntes && r.humorDepois?" → ":"")+(r.humorDepois?humorTxt(r.humorDepois):"")
+          : "";
+        return "<li><b>"+data+humor+"</b><p>"
+          + escaparHTML(r.ervas.join(", "))
+          + (r.verbos.length ? " · "+escaparHTML(r.verbos.join(", ")) : "")
+          + (r.nota ? "<br>"+escaparHTML(r.nota) : "")
+          + "</p></li>";
+      }).join("") + "</ul>"
+    : "<p>Nenhum banho registrado ainda.</p>";
+
+  const entradasOrdenadas = [...estado.entradas].sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+  const blocoEscritosPDF = entradasOrdenadas.length
+    ? "<ul class='rel-notas'>" + entradasOrdenadas.map(en=>{
+        const data = en.data ? en.data.split("-").reverse().join("/") : "";
+        const humor = en.humor ? " — "+humorTxt(en.humor) : "";
+        return "<li><b>"+data+humor+"</b><p>"+escaparHTML(en.texto)+"</p></li>";
+      }).join("") + "</ul>"
+    : "<p>Nenhum escrito registrado ainda.</p>";
+
+  const titulo = "Herbário" + (estado.nomeCasa ? " de "+escaparHTML(estado.nomeCasa) : "");
+  document.getElementById("relatorioPDF").innerHTML =
+      "<h1>"+titulo+"</h1>"
+    + "<p class='rel-data'>Gerado em "+new Date().toLocaleDateString("pt-BR")+"</p>"
+    + "<h2>Estoque</h2>"
+    + (blocosEstoque.trim() ? blocosEstoque : "<p>Nenhuma erva marcada ainda.</p>")
+    + "<h2>Banhos registrados</h2>"
+    + blocoBanhos
+    + "<h2>Escritos no diário</h2>"
+    + blocoEscritosPDF
+    + "<h2>Minhas anotações</h2>"
+    + blocoNotas;
+
+  window.print();
+}
+
 /* ---------- cópia de segurança ---------- */
 function painelBackup(){
   const box = document.createElement("section"); box.className="backup";
-  box.innerHTML = "<h4>"+sv(D.escudo,"ico-sm")+"Código do registro</h4>"
+  box.innerHTML = "<h4>"+sv(D.nota,"ico-sm")+"Relatório em PDF</h4>"
+    + "<p>Gera um PDF com seu estoque, os banhos registrados, os escritos do diário e todas as suas anotações — pronto pra imprimir ou guardar no celular.</p>";
+
+  const pdf = document.createElement("button");
+  pdf.className="btn btn-add"; pdf.innerHTML = sv(D.nota)+"Gerar PDF do meu herbário";
+  pdf.onclick = gerarRelatorioPDF;
+  box.appendChild(pdf);
+
+  const div = document.createElement("div"); div.className="backup-div";
+  box.appendChild(div);
+
+  const sub = document.createElement("div");
+  sub.innerHTML = "<h4>"+sv(D.escudo,"ico-sm")+"Código do registro</h4>"
     + "<p>" + (salvoOk===false
-        ? "Aqui dentro do aplicativo o herbário não pode gravar. <b>Baixe este arquivo, abra no Safari</b> e o registro passa a ser guardado sozinho. Enquanto isso, baixe o arquivo do registro ou copie o código antes de fechar."
+        ? "Esse link foi aberto dentro do WhatsApp, por isso o Herbário não consegue gravar sozinho aqui. Toque nos três pontinhos (⋮) ou no ícone de compartilhar, lá em cima da tela, e escolha <b>abrir no navegador</b> (Safari ou Chrome). Enquanto isso, baixe o arquivo do registro ou copie o código antes de fechar."
         : "O registro está sendo guardado neste aparelho. Baixe o arquivo de vez em quando — é a sua cópia de segurança caso troque de telefone.") + "</p>";
+  box.appendChild(sub);
 
   const bc = document.createElement("button");
   bc.className="btn"+(salvoOk===false?" btn-urg":" btn-sec"); bc.innerHTML=sv(D.escudo)+"Copiar meu código";
@@ -1765,7 +2121,7 @@ function painelBackup(){
     const blob = new Blob([JSON.stringify(estado,null,1)], {type:"application/json"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "herbario-" + new Date().toISOString().slice(0,10) + ".json";
+    a.download = "herbario-" + dataLocal(new Date()) + ".json";
     a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
   };
 
@@ -1830,7 +2186,7 @@ function construirICS({titulo, itens, data, hora, repete, intervalo}){
   return dobrarICS(corpo);
 }
 function abrirLembrete(prefill){
-  const amanha = new Date(Date.now()+86400000).toISOString().slice(0,10);
+  const amanha = dataLocal(new Date(Date.now()+86400000));
   novoLembrete = Object.assign({
     titulo: "Lembrete do Herbário", itens: "", data: amanha, hora: "18:00",
     repete: "nao", intervalo: 3
@@ -1895,6 +2251,52 @@ function baixarLembrete(){
   fecharLembrete();
 }
 
+/* ---------- entrada livre no diário: não depende de banho nem de erva ---------- */
+let novaEntrada = null;
+function abrirEntrada(){
+  novaEntrada = { data: dataLocal(new Date()), texto:"", humor:"" };
+  renderEntrada();
+  document.getElementById("entradaSheet").hidden = false;
+  document.querySelector("#entradaSheet .sheet-in").scrollTop = 0;
+}
+function fecharEntrada(){
+  const sh = document.getElementById("entradaSheet");
+  if(sh.hidden) return;
+  sh.hidden = true;
+  novaEntrada = null;
+}
+function renderEntrada(){
+  const c = document.getElementById("entradaCorpo");
+  if(!novaEntrada) return;
+  const E = novaEntrada;
+  c.innerHTML = '<p class="sheet-dica">Escreva livremente — não precisa estar ligado a um banho ou a uma erva.</p>'
+    + '<div class="campo campo-grande"><input type="date" id="entradaData" value="'+E.data+'"></div>'
+    + '<label class="lemb-rotulo">Como você está</label>'
+    + chipsHumor("humor", E.humor)
+    + '<label class="lemb-rotulo">O que você quer registrar</label>'
+    + '<textarea id="entradaTexto" rows="8" placeholder="Escreva aqui…">'+escaparHTML(E.texto)+'</textarea>'
+    + '<div class="ficha-acoes"><button class="btn btn-add" id="entradaSalvar">'+sv(D.mais)+'SALVAR ENTRADA</button></div>';
+
+  document.getElementById("entradaData").onchange = ev=>{ E.data = ev.target.value; };
+  document.getElementById("entradaTexto").oninput = ev=>{ E.texto = ev.target.value; };
+  c.querySelectorAll(".humor-chip").forEach(b=>{
+    b.onclick = ()=>{
+      E.humor = (E.humor===b.dataset.id) ? "" : b.dataset.id;
+      c.querySelectorAll(".humor-chip").forEach(x=>x.setAttribute("aria-pressed", x.dataset.id===E.humor));
+    };
+  });
+  document.getElementById("entradaSalvar").onclick = salvarEntrada;
+  document.getElementById("entradaTexto").focus();
+}
+function salvarEntrada(){
+  const E = novaEntrada;
+  const texto = document.getElementById("entradaTexto").value.trim();
+  if(!texto){ toast("Escreva algo antes de salvar", "tira"); document.getElementById("entradaTexto").focus(); return; }
+  estado.entradas.unshift({ data: E.data, texto, humor: E.humor });
+  salvar(); fecharEntrada(); render();
+  toast("Entrada guardada ✨", "add");
+}
+
 
 /* ---------- itens do banho ---------- */
 let toastTempo = null;
@@ -1941,7 +2343,7 @@ function alternaVerbo(v){
   const i = estado.verbos.indexOf(v);
   const entrando = i < 0;
   if(entrando && estado.verbos.length >= LIMITE_VERBOS){
-    avisar("A intenção já reúne 7 verbos de poder, o máximo. Tire um antes de escolher outro.");
+    avisar("O banho já tem 7 intenções, o máximo. Tire uma antes de escolher outra.");
     setTimeout(()=>avisar(null), 4000);
     return;
   }
@@ -1950,7 +2352,7 @@ function alternaVerbo(v){
   const q = estado.verbos.length;
   const plural = q + " verbo" + (q!==1 ? "s" : "");
   if(entrando){
-    toast("Entrou na intenção do banho ✨" + (q >= LIMITE_VERBOS ? " · " + plural + ", o máximo" : ""), "add");
+    toast("Entrou na intenção: " + v + " ✨", "add");
   } else {
     toast("Saiu da intenção · " + (q ? "ficaram " + plural : "nenhum verbo escolhido"), "tira");
   }
@@ -1972,18 +2374,6 @@ function adicionarVerboProprio(cod, t, texto){
   reconstruirIndices();
   alternaVerbo(v);
 }
-/* ervas que carregam algum dos verbos escolhidos, das mais aderentes às menos */
-function ervasPorVerbo(){
-  if(!estado.verbos.length) return [];
-  return DADOS_TOTAL.map(e=>{
-      const casam = estado.verbos.filter(v=>
-        IDX[e.n].v.includes(v) ||
-        (!verboDaCasa(v) && IDX[e.n].k.includes(sacode(v))));
-      return {e, n: casam.length, casam};
-    })
-    .filter(x=>x.n>0)
-    .sort((a,b)=> b.n-a.n || a.e.k.localeCompare(b.e.k));
-}
 function alternaAlergia(n){
   const i = estado.alergias.indexOf(n);
   if(i>=0) estado.alergias.splice(i,1); else estado.alergias.push(n);
@@ -2003,8 +2393,6 @@ function ervaPor(n){ return DADOS_TOTAL.find(e=>e.n===n); }
 
 /* ══════════ GUIA DO BANHO — dois passos ══════════ */
 let passo = 1;
-let caminhoBanho = null;   /* "verbo" | "trono" | "erva" — qual porta de entrada do passo 1 está aberta */
-let caminhoBanhoAuto = false;   /* já tentamos advinhar o caminho a partir do que a pessoa já tinha? só uma vez */
 
 /* ervas que carregam um verbo, as do armário primeiro */
 const ORDEM_ESTADO = {3:0, 2:1, 0:2, 1:3};
@@ -2014,35 +2402,411 @@ function ervasDoVerbo(v){
     .sort((a,b)=> (ORDEM_ESTADO[nivelDe(a.n)] - ORDEM_ESTADO[nivelDe(b.n)]) || a.k.localeCompare(b.k));
 }
 
-function telaBanho(alvo){
-  const ab = document.createElement("div"); ab.className="abertura";
-  ab.innerHTML = "<h2>"+sv(D.gotas,"ico-lg")+"Montar o banho</h2>"
-    + "<p>Pelo verbo, pelo trono ou direto pelas ervas que você já tem — três caminhos para a mesma receita.</p>";
-  alvo.appendChild(ab);
+/* ---------- Montar banho: três abas (por intenção, por erva, por orixá) que montam
+   o mesmo banho. Na intenção, a pessoa escreve com as palavras dela, o app liga ao
+   verbo de poder e ela escolhe uma erva por intenção; a do app aparece só como
+   "sugestão" (as de casa primeiro, nunca as marcadas como alergia). ---------- */
+const INTENCOES_BANHO = [{"r": "proteção", "p": ["proteção", "protecao", "proteger", "inveja", "olho gordo", "mau olhado", "mau-olhado", "inimigo", "defesa", "segurança", "fechar o corpo", "fechamento de corpo", "perigo", "filhos", "criança", "proteger meus filhos", "inimigos", "perseguição"], "v": ["proteger", "reforçar", "fortalecer"]}, {"r": "limpeza", "p": ["limpeza", "limpar", "descarrego", "descarregar", "energia ruim", "energia pesada", "negatividade", "peso", "carrego", "casa pesada", "sujeira espiritual", "limpar a casa", "casa carregada", "inveja em casa", "energia negativa"], "v": ["descarregar", "purificar", "dissipar"]}, {"r": "quebrar demanda", "p": ["demanda", "feitiço", "feitico", "trabalho feito", "macumba", "amarração", "amarracao", "praga", "quebrar", "desmanchar"], "v": ["desfazer", "cortar", "desamarrar"]}, {"r": "prosperidade", "p": ["dinheiro", "grana", "prosperidade", "riqueza", "fartura", "abundância", "abundancia", "finanças", "financas", "dívida", "divida", "negócio", "negocio", "vendas", "cliente"], "v": ["prosperar", "abastar", "prover"]}, {"r": "trabalho", "p": ["trabalho", "emprego", "vaga", "entrevista", "promoção", "promocao", "carreira", "serviço", "servico"], "v": ["encaminhar", "prosperar", "expandir"]}, {"r": "abrir caminhos", "p": ["abrir caminho", "abrir caminhos", "caminho", "caminhos", "oportunidade", "portas", "travado", "travada", "parado", "parada", "estagnado", "emperrado", "emperrada", "nada dá certo", "nada da certo", "nada anda"], "v": ["direcionar", "desenrolar", "mover"]}, {"r": "sorte", "p": ["sorte", "azar", "loteria", "jogo", "ganhar"], "v": ["ganhar", "propiciar", "atrair"]}, {"r": "amor", "p": ["amor", "paixão", "paixao", "namoro", "paquera", "casamento", "romance", "relacionamento", "conquista", "ex", "volte", "voltar", "reconquistar", "namorado", "namorada", "marido", "esposa", "crush", "solteira", "solteiro", "alma gêmea"], "v": ["atrair", "unir", "aproximar"]}, {"r": "desejo", "p": ["desejo", "sensualidade", "libido", "sedução", "seducao"], "v": ["excitar", "estimular", "atrair"]}, {"r": "união da família", "p": ["família", "familia", "união", "uniao", "reconciliação", "reconciliacao", "briga", "harmonia em casa", "amizade", "amigos"], "v": ["unir", "congregar", "agregar"]}, {"r": "paz", "p": ["paz", "calma", "tranquilidade", "ansiedade", "nervoso", "nervosismo", "estresse", "stress", "agitação", "agitacao", "raiva", "irritação", "irritacao", "medo", "briga", "discussão", "nervosa", "estressada", "estressado", "calmo"], "v": ["pacificar", "apaziguar", "abrandar"]}, {"r": "sono", "p": ["sono", "insônia", "insonia", "dormir", "pesadelo", "descansar", "acordar cansada", "pesadelos"], "v": ["acalentar", "pacificar", "abrandar"]}, {"r": "saúde", "p": ["saúde", "saude", "doença", "doenca", "cura", "curar", "dor", "recuperação", "recuperacao", "cirurgia", "tratamento", "cabeça", "enxaqueca", "gripe", "febre", "doente", "sarar", "remédio", "hospital", "exame"], "v": ["curar", "sanar", "regenerar"]}, {"r": "ânimo", "p": ["ânimo", "animo", "tristeza", "desânimo", "desanimo", "depressão", "depressao", "cansaço", "cansaco", "preguiça", "preguica", "energia", "disposição", "disposicao", "vitalidade", "triste", "chateada", "chateado", "deprê", "deprimida", "deprimido", "sem vontade", "sem energia", "pra baixo"], "v": ["energizar", "vitalizar", "estimular"]}, {"r": "alegria", "p": ["alegria", "felicidade", "feliz", "leveza", "alto astral"], "v": ["alegrar", "energizar", "irradiar"]}, {"r": "clareza", "p": ["clareza", "confusão", "confusao", "decisão", "decisao", "dúvida", "duvida", "escolha", "entender", "discernimento", "intuição", "intuicao"], "v": ["clarear", "compreender", "solucionar"]}, {"r": "estudos", "p": ["estudo", "estudos", "prova", "concurso", "vestibular", "faculdade", "escola", "memória", "memoria", "foco", "concentração", "concentracao", "aprender"], "v": ["concentrar", "aprender", "raciocinar"]}, {"r": "justiça", "p": ["justiça", "justica", "processo", "advogado", "causa", "disputa", "injustiça", "injustica", "julgamento"], "v": ["justificar", "equilibrar", "ordenar"]}, {"r": "equilíbrio", "p": ["equilíbrio", "equilibrio", "centrado", "centrada", "harmonia", "balanço"], "v": ["equilibrar", "nivelar", "recalibrar"]}, {"r": "perdão", "p": ["perdão", "perdao", "perdoar", "mágoa", "magoa", "rancor", "culpa", "ressentimento"], "v": ["perdoar", "redimir", "converter"]}, {"r": "recomeço", "p": ["recomeço", "recomeco", "recomeçar", "mudança", "mudanca", "renovação", "renovacao", "fase nova", "novo ciclo", "transformação", "transformacao"], "v": ["renovar", "começar", "transmutar"]}, {"r": "luto", "p": ["luto", "perda", "saudade", "falecimento", "despedida"], "v": ["amparar", "acalentar", "apaziguar"]}, {"r": "fertilidade", "p": ["fertilidade", "gravidez", "engravidar", "bebê", "bebe", "gestação", "gestacao", "ter filho", "ter um filho", "engravidar"], "v": ["gerar", "conceber", "fertilizar"]}, {"r": "autoestima", "p": ["autoestima", "beleza", "bonita", "bonito", "vaidade", "juventude", "brilho", "atração pessoal"], "v": ["abrilhantar", "rejuvenescer", "florescer"]}, {"r": "coragem", "p": ["coragem", "força", "forca", "firmeza", "garra", "determinação", "determinacao", "fraqueza", "insegurança", "inseguranca"], "v": ["fortalecer", "reforçar", "levantar"]}, {"r": "fé", "p": ["fé", "fe", "espiritualidade", "espiritual", "oração", "oracao", "conexão", "conexao", "proteção espiritual", "mediunidade", "guias"], "v": ["encontrar (ligado à fé)", "irradiar", "vivificar"]}, {"r": "resolver problemas", "p": ["problema", "problemas", "resolver", "complicação", "complicacao", "enrolado", "enrolada", "burocracia", "papelada", "documento"], "v": ["solucionar", "descomplicar", "desenrolar"]}, {"r": "afastar", "p": ["afastar", "afastamento", "tirar da minha vida", "separar", "pessoa ruim", "encosto", "obsessor", "vício", "vicio"], "v": ["expulsar", "separar", "dissipar"]}, {"r": "crescimento", "p": ["crescimento", "crescer", "projeto", "sonho", "plano", "meta", "evoluir", "evolução", "evolucao", "desenvolvimento"], "v": ["expandir", "desenvolver", "florescer"]}, {"r": "organização", "p": ["organização", "organizacao", "ordem", "bagunça", "bagunca", "rotina", "disciplina", "controle"], "v": ["ordenar", "recalibrar", "readaptar"]}, {"r": "comunicação", "p": ["comunicação", "comunicacao", "convencer", "conversa", "falar em público", "apresentação", "apresentacao", "negociação", "negociacao"], "v": ["convencer", "direcionar", "expandir"]}, {"r": "rapidez", "p": ["rapidez", "urgência", "urgencia", "pressa", "acelerar", "demora", "atraso"], "v": ["acelerar", "movimentar", "empurrar"]}];
+/* jeitos de dizer cada verbo no dia a dia — estudo aprovado em 17/12/2026 */
+const EXPRESSOES_VERBO = {"vitalizar": ["dar energia", "me reerguer", "sair do fundo do poço", "recuperar as forças", "voltar a ter vontade"], "desvitalizar": ["enfraquecer o mal", "tirar a força do inimigo", "murchar o problema", "esvaziar o poder de alguém"], "escurecer": ["apagar o que está exposto", "sair de vista", "esconder de olho grande", "tirar do foco"], "sufocar": ["abafar fofoca", "calar boca de fofoqueiro", "abafar o problema", "sufocar o mal"], "extinguir": ["acabar com isso", "pôr um fim", "apagar de vez", "encerrar o assunto", "matar o mal pela raiz"], "arrastar": ["puxar a carga", "tirar o peso", "arrancar o que está grudado", "levar embora o mal"], "atrofiar": ["fazer o mal parar de crescer", "frear o problema", "não deixar crescer", "minguar"], "separar": ["afastar pessoa", "separar casal", "tirar alguém da minha vida", "cortar a ligação", "afastar amizade ruim"], "dividir": ["dividir forças", "separar em partes", "quebrar a união do inimigo", "repartir"], "cair": ["derrubar quem me persegue", "fazer cair a máscara", "derrubar barreira", "fazer cair a mentira"], "cobrar": ["receber o que me devem", "cobrar dívida", "fazer a pessoa pagar", "cobrar o que é meu", "me deve", "pagar o que deve", "dívida", "pague"], "convencer": ["convencer alguém", "ganhar a discussão", "fazer aceitar minha ideia", "ser ouvido", "persuadir"], "obstruir": ["bloquear o mal", "fechar a porta pro inimigo", "travar quem me atrapalha", "impedir"], "tapar": ["fechar o corpo", "tapar a boca de quem fala mal", "fechar brecha", "cobrir"], "trazer": ["trazer de volta", "trazer o amor", "trazer dinheiro", "fazer alguém voltar", "trazer cliente"], "levar": ["levar embora", "tirar daqui", "mandar embora o mal", "levar pra longe"], "queimar": ["queimar o mal", "queimar trabalho feito", "limpar com fogo", "acabar com feitiço"], "distorcer": ["desviar o mal", "virar o jogo", "mudar o rumo da coisa", "desviar o olho grande"], "estimular": ["dar ânimo", "animar", "me motivar", "ter vontade", "dar um gás", "despertar o desejo"], "desestimular": ["tirar a vontade de alguém", "esfriar interesse", "fazer desistir", "desanimar o inimigo"], "desenvolver": ["fazer crescer", "evoluir", "desenvolver o negócio", "progredir", "deslanchar"], "alegrar": ["ficar feliz", "trazer alegria", "levantar o astral", "tirar a tristeza", "alto astral"], "esterilizar": ["limpar de tudo", "deixar sem efeito", "anular feitiço", "purificar", "zerar"], "excitar": ["despertar desejo", "apimentar a relação", "esquentar o casamento", "sensualidade", "libido"], "amarrar": ["amarrar o amor", "prender alguém", "segurar o relacionamento", "amarração", "fidelidade"], "desamarrar": ["desfazer amarração", "me soltar", "me libertar", "desatar", "sair de relação que prende"], "fazer": ["fazer acontecer", "realizar", "concretizar", "tirar do papel"], "desfazer": ["desfazer trabalho feito", "desmanchar feitiço", "quebrar demanda", "anular", "cortar macumba"], "ganhar": ["ganhar", "vencer", "ter sorte", "conquistar", "ganhar dinheiro", "ganhar na loteria"], "ocultar": ["esconder", "me proteger de olhar", "não ser visto", "ficar invisível pros inimigos", "segredo"], "complicar": ["atrapalhar quem me atrapalha", "enrolar o inimigo", "dificultar pra quem quer mal"], "descomplicar": ["descomplicar", "facilitar", "resolver rápido", "desembolar", "tirar a burocracia"], "desenrolar": ["destravar", "desenrolar a vida", "resolver pendência", "sair do lugar", "desembaraçar"], "ativar": ["ativar", "ligar", "despertar", "pôr pra funcionar", "dar a partida"], "descarregar": ["descarrego", "tirar carga", "limpar energia ruim", "tirar o peso", "banho de limpeza", "energia pesada"], "punir": ["que a pessoa receba o que merece", "justiça divina", "corrigir quem me fez mal"], "redimir": ["me redimir", "consertar meu erro", "ser perdoado", "recomeçar limpo", "aliviar a culpa"], "resfriar": ["esfriar a briga", "acalmar os ânimos", "baixar a temperatura", "esfriar a cabeça"], "retificar": ["corrigir", "consertar", "acertar o rumo", "endireitar a vida", "pôr nos trilhos"], "retrair": ["me recolher", "voltar pra mim", "recuar", "me resguardar", "ficar na minha"], "tragar": ["absorver o mal", "sugar energia ruim", "engolir a negatividade"], "cristalizar (paralisar)": ["travar o mal", "paralisar quem ataca", "congelar o problema", "parar a demanda"], "assumir (responsabilizar)": ["assumir minha parte", "ter responsabilidade", "encarar", "assumir o que é meu"], "pacificar": ["paz", "calma", "acalmar", "ansiedade", "tranquilidade", "paz em casa", "paz no coração"], "abrandar": ["acalmar", "suavizar", "amolecer coração duro", "aliviar", "diminuir a raiva"], "amparar": ["amparo", "acolhimento", "me sentir protegida", "colo", "apoio", "conforto"], "compreender": ["entender", "ter compreensão", "enxergar o outro lado", "sabedoria", "discernimento"], "clarear": ["clareza", "tirar a dúvida", "decidir", "enxergar o caminho", "iluminar", "sair da confusão"], "conceder": ["receber uma graça", "alcançar um pedido", "ser atendida", "conseguir uma bênção"], "congregar": ["reunir a família", "unir as pessoas", "juntar todos", "união"], "homogeneizar": ["harmonizar", "deixar tudo igual", "equilibrar o ambiente", "misturar bem"], "irradiar": ["brilhar", "irradiar luz", "espalhar coisa boa", "energia positiva", "iluminar"], "perdoar": ["perdão", "perdoar", "tirar mágoa", "soltar o rancor", "fazer as pazes"], "solucionar": ["resolver problema", "achar solução", "dar um jeito", "sair dessa"], "restituir": ["ter de volta o que perdi", "recuperar", "devolver o que é meu", "reembolso"], "vivificar": ["dar vida", "renascer", "reviver", "me sentir viva de novo"], "beneficiar": ["ser favorecida", "receber benefício", "sair ganhando", "ter vantagem"], "prover": ["não faltar nada", "ter o sustento", "fartura", "ter o que comer", "sustentar a casa"], "acrescentar": ["aumentar", "somar", "crescer o que já tenho"], "construir": ["construir", "erguer minha casa", "montar o negócio", "construir uma vida"], "cristalizar (fundamentar)": ["firmar", "consolidar", "deixar sólido", "fixar o que conquistei", "firmeza"], "começar": ["começar", "recomeçar", "novo começo", "dar o primeiro passo", "iniciar projeto"], "determinar": ["ter determinação", "decidir", "foco", "não desistir", "força de vontade"], "levantar": ["me levantar", "sair do chão", "me reerguer", "levantar o astral", "levantar a casa"], "amadurecer": ["amadurecer", "crescer", "ganhar maturidade", "evoluir como pessoa"], "constituir": ["formar família", "constituir", "estabelecer", "fundar"], "retornar": ["fazer voltar", "que volte pra quem mandou", "retorno", "devolver o mal"], "girar": ["fazer a roda girar", "movimentar", "virar o jogo", "girar a sorte"], "inverter": ["inverter a situação", "virar o jogo", "mandar de volta", "trocar de lado"], "paralisar (no tempo)": ["parar o tempo", "segurar a situação", "congelar", "esperar o momento certo"], "congelar": ["congelar", "travar o problema", "parar a fofoca", "deixar parado"], "virar": ["virar a situação", "mudar de rumo", "virar a página", "dar a volta por cima"], "voltar": ["voltar", "fazer alguém voltar", "retorno", "de volta pra casa"], "puxar": ["puxar pra mim", "atrair", "puxar energia ruim pra fora", "puxar oportunidade"], "esgotar": ["esgotar a força do mal", "cansar o inimigo", "acabar", "consumir"], "conduzir": ["guiar", "me conduzir", "ter direção", "ser levada pro caminho certo"], "gostar": ["fazer gostar", "despertar carinho", "simpatia", "ser querida"], "encontrar (ligado à fé)": ["encontrar minha fé", "me reconectar com Deus", "achar meu caminho espiritual", "espiritualidade"], "levar (adiante)": ["levar adiante", "continuar", "seguir em frente", "não parar"], "fluir (no tempo)": ["deixar fluir", "as coisas andarem no tempo certo", "sem pressa"], "adiantar (no tempo)": ["adiantar", "antecipar", "que chegue logo", "não demorar"], "acelerar": ["acelerar", "apressar", "urgente", "fazer andar mais rápido", "destravar processo"], "temporizar": ["adiar", "ganhar tempo", "esperar a hora certa", "segurar um pouco"], "nivelar": ["equilibrar", "deixar no mesmo nível", "igualar", "acertar"], "graduar": ["ajustar", "ir aos poucos", "dosar", "regular"], "eternizar": ["fazer durar", "eterno", "pra sempre", "amor duradouro", "que não acabe"], "identificar": ["descobrir a verdade", "saber quem é", "desmascarar", "enxergar quem me faz mal"], "amarrar (cipó)": ["prender", "enlaçar", "segurar", "amarrar o caminho do inimigo"], "explorar": ["investigar", "ir atrás", "buscar oportunidade", "descobrir novos caminhos"], "expandir": ["crescer", "expandir", "ampliar o negócio", "aumentar clientela", "abrir mais portas"], "direcionar": ["abrir caminhos", "direção", "saber pra onde ir", "orientação", "caminho certo"], "propiciar": ["favorecer", "criar a chance", "ter oportunidade", "sorte", "momento certo"], "fornecer": ["não faltar", "ter fartura", "abastecer a casa", "provisão"], "tornar hábil": ["aprender rápido", "ter jeito", "ficar boa nisso", "capacidade", "habilidade"], "suprir": ["suprir a falta", "não faltar nada", "completar", "sustento"], "caçar": ["ir atrás", "buscar emprego", "achar o que procuro", "conquistar", "caçar oportunidade"], "curar": ["cura", "saúde", "curar doença", "sarar", "me recuperar", "ficar boa"], "condensar": ["juntar forças", "concentrar energia", "condensar"], "calar": ["calar a boca de fofoqueiro", "silenciar", "parar de falarem de mim"], "engrossar": ["engrossar", "encorpar", "ficar mais forte", "ganhar corpo"], "cravar": ["fixar", "firmar", "cravar", "deixar marcado"], "pregar": ["fixar", "pregar", "prender no lugar"], "racionalizar": ["pensar com a cabeça", "usar a razão", "não agir na emoção", "esfriar a cabeça"], "aprender": ["aprender", "estudar", "passar na prova", "entender a matéria", "cabeça boa"], "concentrar": ["foco", "concentração", "não me distrair", "prestar atenção", "estudar"], "conhecer": ["conhecimento", "saber mais", "entender", "conhecer a verdade"], "estudar": ["estudos", "prova", "concurso", "vestibular", "faculdade", "escola"], "fertilizar": ["fertilidade", "deixar fértil", "terra boa", "fazer brotar", "engravidar"], "saber": ["sabedoria", "saber", "ter a resposta", "conhecimento"], "raciocinar": ["raciocínio", "pensar rápido", "memória", "cabeça boa", "inteligência"], "purificar": ["purificar", "limpar", "limpeza espiritual", "energia limpa", "purificação"], "sacudir": ["sacudir", "tirar a poeira", "acordar", "chacoalhar a vida", "me mexer"], "tremer": ["abalar o inimigo", "fazer tremer", "assustar quem me ameaça"], "arder": ["arder", "queimar o mal", "esquentar"], "endurecer": ["ficar firme", "endurecer", "ter pulso firme", "não ceder"], "derreter": ["derreter", "desmanchar", "amolecer coração duro", "dissolver problema"], "equilibrar": ["equilíbrio", "harmonia", "ficar centrada", "balanço", "equilibrar a vida"], "reforçar": ["reforçar", "fortalecer", "proteção reforçada", "firmeza"], "proteger": ["proteção", "olho gordo", "inveja", "mau olhado", "defesa", "fechar o corpo", "inimigo"], "justificar": ["justiça", "processo", "causa na justiça", "provar que estou certa", "ganhar a causa"], "consumir": ["consumir o mal", "queimar tudo", "acabar com"], "aquecer": ["esquentar", "aquecer o coração", "esquentar a relação", "calor"], "fundidor": ["fundir", "unir de vez", "juntar"], "fusor": ["fundir", "misturar", "unir"], "energizar": ["energia", "ânimo", "disposição", "cansaço", "preguiça", "desânimo", "vitalidade"], "inflamar": ["acender a paixão", "inflamar", "empolgar", "ter garra"], "acalentar": ["confortar", "ninar", "dormir bem", "insônia", "aconchego", "colo"], "prender": ["prender o inimigo", "segurar", "conter quem me ataca", "prender o mal"], "conter": ["controlar", "segurar", "conter a raiva", "conter o problema"], "cortar": ["cortar demanda", "cortar o mal", "cortar inveja", "cortar laço", "quebrar feitiço"], "despedaçar": ["quebrar", "despedaçar trabalho feito", "acabar com demanda"], "acorrentar": ["prender", "acorrentar o mal", "travar o inimigo"], "destruir": ["destruir o mal", "acabar com feitiço", "derrubar demanda"], "arrasar": ["arrasar o mal", "derrubar tudo que está contra mim"], "ordenar": ["organizar a vida", "pôr ordem", "disciplina", "rotina", "arrumar a bagunça"], "induzir": ["fazer acontecer", "influenciar", "levar alguém a decidir"], "encaminhar": ["emprego", "trabalho", "encaminhar a vida", "entrevista", "vaga", "carreira"], "fortalecer": ["força", "coragem", "firmeza", "me fortalecer", "aguentar", "não fraquejar"], "proceder": ["seguir em frente", "agir", "dar andamento"], "readaptar": ["me adaptar", "mudança", "casa nova", "emprego novo", "me acostumar"], "recalibrar": ["me reequilibrar", "reajustar", "voltar ao eixo", "me centrar"], "arrebatar": ["arrancar o mal", "tirar de uma vez", "arrebatar"], "dissipar": ["dissipar energia ruim", "espantar o mal", "limpar o ambiente", "espalhar a nuvem"], "fulminar": ["acabar de vez", "fulminar o mal", "cortar como raio"], "removedor": ["remover", "tirar", "limpar", "tirar do caminho"], "mover": ["sair do lugar", "mudar", "mexer a vida", "andar", "movimento"], "movimentar": ["movimentar", "dar movimento", "vendas", "cliente", "fazer a coisa andar"], "espalhar": ["espalhar coisa boa", "divulgar", "ficar conhecida", "espalhar"], "empurrar": ["dar um empurrão", "impulso", "ir pra frente", "sair da inércia"], "agir": ["agir", "tomar atitude", "coragem pra fazer", "sair da preguiça"], "vibrar": ["vibrar alto", "energia boa", "alto astral", "vibração positiva"], "invadir": ["ocupar espaço", "invadir", "entrar com força"], "transbordar": ["transbordar", "encher de coisa boa", "abundância", "fartura"], "correr": ["correr", "fluir", "as coisas andarem rápido"], "derramar": ["derramar bênção", "espalhar", "verter"], "gerar": ["gerar", "gravidez", "ter filho", "criar", "dar à luz", "gestação"], "fluir": ["fluir", "deixar fluir", "as coisas andarem bem", "leveza"], "sustentar": ["sustentar a família", "manter", "segurar as pontas", "apoio"], "avolumar": ["aumentar", "crescer", "multiplicar", "ter mais volume"], "reduzir": ["diminuir", "reduzir o problema", "emagrecer o mal", "encolher"], "esvaziar": ["esvaziar", "tirar tudo de ruim", "limpar por dentro"], "paralisar": ["paralisar", "travar", "parar o mal", "parar a doença"], "tornar pó": ["desfazer", "virar pó", "acabar de vez com o mal"], "ceifar": ["cortar o mal", "ceifar", "encerrar ciclo", "fim"], "definhar": ["enfraquecer o mal aos poucos", "murchar a doença", "definhar"], "extenuar": ["esgotar o mal", "cansar a doença", "extenuar"], "secar": ["secar a doença", "secar ferida", "secar o mal"], "abreviar": ["encurtar sofrimento", "abreviar", "resolver logo", "acelerar a cura"], "amolecer": ["amolecer coração", "amansar", "suavizar alguém duro"], "aprofundar": ["aprofundar", "ir fundo", "intensificar o amor", "relação mais profunda"], "aproximar": ["aproximar", "trazer pra perto", "chegar junto", "reaproximar"], "misturar": ["misturar", "juntar", "combinar"], "confundir": ["confundir o inimigo", "embaralhar", "desorientar quem me ataca"], "expulsar": ["expulsar", "mandar embora", "tirar de casa", "afastar encosto", "afastar pessoa ruim"], "empedrar": ["travar", "endurecer", "empedrar"], "estreitar": ["estreitar laços", "ficar mais próximos", "apertar"], "corroer (pelas águas)": ["desgastar o mal aos poucos", "corroer", "minar"], "granular (reduzir a grãos)": ["esfarelar", "desmanchar aos pouquinhos", "quebrar em pedaços"], "abastar": ["fartura", "abundância", "ter de sobra", "não faltar"], "prosperar": ["dinheiro", "prosperidade", "riqueza", "atrair dinheiro", "negócio", "vendas", "sucesso financeiro"], "conceber": ["engravidar", "gravidez", "conceber", "ter filho", "ideia nova"], "florescer": ["florescer", "desabrochar", "brilhar", "fase boa", "beleza"], "agregar": ["juntar", "unir", "agregar", "somar", "reunir"], "unir": ["união", "unir casal", "juntar a família", "ficar junto", "casamento"], "flexibilizar": ["jogo de cintura", "ser flexível", "ceder", "adaptar", "menos rigidez"], "melhorar": ["melhorar", "ficar melhor", "melhora de vida", "evoluir"], "receber": ["receber", "acolher", "aceitar o que vem", "estar aberta"], "atrair": ["atrair", "amor", "atrair alguém", "atrair cliente", "atrair dinheiro", "chamar"], "diluir": ["diluir", "enfraquecer", "dissolver o mal"], "dissolver": ["dissolver", "desmanchar", "desfazer o mal", "acabar com briga"], "descolorir": ["apagar", "tirar a cor", "desbotar", "tirar o brilho do mal"], "deformar": ["deformar", "desfigurar o mal", "desmontar"], "cadenciar": ["ritmo", "constância", "ir no compasso", "organizar o tempo"], "colorir": ["colorir a vida", "alegria", "dar cor", "vida mais leve"], "renovar": ["renovação", "recomeço", "vida nova", "fase nova", "renovar energias"], "rejuvenescer": ["rejuvenescer", "juventude", "pele", "beleza", "me sentir mais nova"], "restaurar": ["restaurar", "recuperar", "consertar o que quebrou", "voltar ao normal"], "abrilhantar": ["brilho", "autoestima", "ficar bonita", "me destacar", "chamar atenção"], "contagiar": ["contagiar", "espalhar alegria", "contaminar de coisa boa"], "decantar": ["filtrar", "separar o bom do ruim", "limpar", "decantar"], "transmutar": ["transformar", "transmutar energia", "mudar", "virar coisa boa"], "sanar": ["sanar", "curar", "resolver de vez", "tratar"], "sarar": ["sarar", "cicatrizar", "ficar boa", "recuperação", "ferida"], "converter": ["converter", "transformar", "mudar", "mudar de vida"], "afogar": ["afogar o mal", "afundar o problema", "submergir"], "alagar": ["inundar", "alagar", "encher"], "apaziguar": ["apaziguar", "acalmar briga", "paz", "serenidade", "luto", "perda"], "regenerar": ["regenerar", "me recuperar", "renascer", "cura", "recuperação"]};
+const LIMITE_INTENCOES = 7;
+const banhoImpar = () => estado.banho.length % 2 === 1;
+function avisoImpar(){
+  const p = document.createElement("div"); p.className="aviso-forte aviso-impar";
+  const n = estado.banho.length;
+  p.innerHTML = sv(D.aviso)+"<span><b>O banho leva 1, 3, 5 ou 7 ervas.</b> Agora são "+n
+    + ". " + (n>=LIMITE_BANHO ? "Tire uma para continuar." : "Escolha mais uma erva acima ou tire uma para continuar.") + "</span>";
+  return p;
+}
+let intBusca = "", intAbertos = {};
 
-  const qtdBanho = estado.banho.length;
-  const st = document.createElement("div"); st.className="trilha";
-  [[1, "Escolher ervas",
-      qtdBanho ? qtdBanho+" erva"+(qtdBanho!==1?"s":"")+" escolhida"+(qtdBanho!==1?"s":"")+" até agora" : "Toque para começar"],
-   [2, "Ver a receita",
-      qtdBanho ? qtdBanho+" erva"+(qtdBanho!==1?"s":"")+" pronta"+(qtdBanho!==1?"s":"")+" — toque para conferir" : "Ainda vazio — escolha as ervas no passo 1"]]
-  .forEach(([n,titulo,legenda])=>{
-    const atual = passo===n, feito = qtdBanho>0;
-    const b=document.createElement("button"); b.className="trilha-passo";
-    b.dataset.atual = atual; b.dataset.feito = feito ? "1" : "0";
-    b.innerHTML = '<span class="trilha-col"><span class="trilha-n">'
-        + (feito && !atual ? sv(D.visto,"ico-sm") : n) + '</span>'
-        + (n===1 ? '<span class="trilha-linha"></span>' : '') + '</span>'
-      + '<span class="trilha-tx"><b>'+titulo+'</b><i>'+legenda+'</i></span>';
-    b.onclick = ()=>{ passo=n; window.scrollTo(0,0); render(); };
-    st.appendChild(b);
+/* tolerância a pequenos erros de digitação: "dinhero", "protesão", "ansiedad".
+   Acentos e cedilha já são ignorados por sacode(). Palavras curtas (até 3
+   letras) precisam vir certas; de 4 a 6 letras aceitam 1 erro; 7 ou mais, 2. */
+function distancia(a, b){
+  if(a===b) return 0;
+  let ant = Array.from({length:b.length+1}, (_,j)=>j);
+  for(let i=1;i<=a.length;i++){
+    const cur=[i];
+    for(let j=1;j<=b.length;j++)
+      cur[j] = Math.min(ant[j]+1, cur[j-1]+1, ant[j-1] + (a[i-1]===b[j-1]?0:1));
+    ant = cur;
+  }
+  return ant[b.length];
+}
+const tolerancia = n => n<4 ? 0 : (n<=6 ? 1 : 2);
+/* nota de parecença: 0 é igual, números maiores são mais longe; Infinity = não parece */
+function notaParecido(t, alvo){
+  if(!t || !alvo) return Infinity;
+  const d = (x,y) => {
+    if(Math.abs(x.length-y.length)>2) return Infinity;
+    const k = distancia(x,y);
+    return k <= tolerancia(Math.min(x.length,y.length)) ? k : Infinity;
+  };
+  const inteiro = d(t, alvo);
+  if(inteiro < Infinity) return inteiro;
+  /* palavra a palavra: soma o que cada palavra escrita precisou corrigir */
+  const tw = t.split(/\s+/).filter(w=>w.length>=4), aw = alvo.split(/\s+/).filter(w=>w.length>=4);
+  if(!tw.length) return Infinity;
+  let soma = 0, achou = 0;
+  tw.forEach(w=>{ const m = Math.min(...aw.map(x=>x===w?0:d(w,x)), Infinity); if(m<Infinity){ soma+=m; achou++; } });
+  return achou ? soma + (tw.length-achou)*3 + 0.5 : Infinity;
+}
+const quaseIgual = (t, alvo) => notaParecido(t, alvo) < Infinity;
+
+/* procura o que a pessoa escreveu — de frase inteira a palavra solta.
+   1) tira palavras que não dizem a intenção ("quero", "tô", "meu", "pra"…)
+   2) casa palavra com palavra, aceitando variação (triste/tristeza, volte/voltar)
+   3) só se nada casar: sinônimos do verbo; só se ainda nada: erros de digitação.
+   Mostra só a melhor camada, para não misturar resultado bom com resultado fraco. */
+const PALAVRAS_VAZIAS = new Set(("quero queria que meu minha meus minhas pra pro pros pras para um uma uns umas de da do das dos "
+  + "ta to tou estou esta ser estar mais muito muita a o as os e em no na nos nas com sem me eu mim por pelo pela se ele ela "
+  + "isso isto esse essa banho banhos preciso precisando ajuda ajudar coisa coisas tudo algo sempre nunca nao ja voce "
+  + "alguem quer gostaria fazer tipo bem mal so ai").split(" "));
+const fichas = t => sacode(t||"").replace(/[^a-z0-9\s-]/g," ").split(/[\s-]+/)
+  .filter(w=>w && !PALAVRAS_VAZIAS.has(w));
+/* duas palavras são "a mesma" se forem iguais ou uma for variação da outra */
+function mesmaPalavra(a, b){
+  if(a===b) return true;
+  if(a.length<4 || b.length<4) return false;
+  let i=0; while(i<a.length && i<b.length && a[i]===b[i]) i++;
+  return i>=4 && i >= Math.min(a.length,b.length)-1 && Math.abs(a.length-b.length)<=4;
+}
+/* uma expressão casa quando todas as suas palavras aparecem no que foi escrito;
+   a última palavra escrita pode estar pela metade (a pessoa ainda está digitando) */
+function casaExpressao(fs, expr, digitando){
+  const es = fichas(expr); if(!es.length) return false;
+  return es.every(e => fs.some(f => mesmaPalavra(f,e) || (f===digitando && f.length>=4 && e.startsWith(f))));
+}
+function buscarIntencao(bruto){
+  const fs = fichas(bruto);
+  if(!fs.length || fs.join("").length < 2) return [];
+  /* palavra pela metade só conta quando a pessoa escreveu uma palavra só */
+  const digitando = (fs.length===1 && !/\s$/.test(bruto||"")) ? fs[0] : null;
+  const vistos = new Set(), out = [];
+  const add = (verbo, de, outros) => {
+    if(!VERBO_ORIGEM[verbo] || vistos.has(verbo)) return;
+    vistos.add(verbo); out.push({verbo, de, outros: outros||[]});
+  };
+
+  /* camada 1: palavras do dia a dia e o próprio verbo */
+  INTENCOES_BANHO.map(it=>{
+      const casadas = it.p.filter(p=>casaExpressao(fs, p, digitando));
+      const melhor = casadas.sort((x,y)=>fichas(y).length-fichas(x).length)[0];
+      return melhor ? {it, melhor, peso: fichas(melhor).length} : null;
+    }).filter(Boolean)
+    .sort((x,y)=>y.peso-x.peso)
+    .forEach(({it, melhor})=>add(it.v[0], melhor, it.v.slice(1)));
+  const jaTemIntencao = out.length > 0;
+  TODOS_VERBOS.filter(v=>casaExpressao(fs, v, digitando)).forEach(v=>add(v, null));
+  /* jeitos de dizer de cada verbo, das expressões mais completas às mais curtas */
+  Object.entries(EXPRESSOES_VERBO).map(([v, exprs])=>{
+      const m = exprs.filter(x=>fichas(x).join("").length>=4 && casaExpressao(fs, x, digitando))
+        .sort((a,b)=>fichas(b).length-fichas(a).length)[0];
+      return m ? {v, m, peso: fichas(m).length} : null;
+    }).filter(Boolean)
+    /* se uma intenção do dia a dia já casou, só entram expressões de duas palavras ou mais */
+    .filter(x=> !jaTemIntencao || x.peso>=2)
+    .sort((a,b)=>b.peso-a.peso)
+    .forEach(({v, m})=>add(v, m));
+  if(out.length) return out.slice(0, 5);
+
+  /* camada 2: sinônimos dos verbos */
+  TODOS_VERBOS.forEach(v=>{
+    const s = sinonimosDe(v).find(x=>casaExpressao(fs, x, digitando));
+    if(s) add(v, s);
   });
-  alvo.appendChild(st);
+  if(out.length) return out.slice(0, 6);
 
-  if(passo===1) passoIntencao(alvo); else passoReceita(alvo);
+  /* camada 3: pequenos erros de digitação, do mais parecido ao menos */
+  const perto = [];
+  const juntar = fs.join(" ");
+  INTENCOES_BANHO.forEach(it=>{
+    let melhor = null, nota = Infinity;
+    it.p.forEach(p=>{ const n = notaParecido(juntar, fichas(p).join(" ")); if(n < nota){ nota = n; melhor = p; } });
+    if(melhor) perto.push({nota, verbo: it.v[0], de: melhor, outros: it.v.slice(1)});
+  });
+  TODOS_VERBOS.forEach(v=>{
+    const n = notaParecido(juntar, sacode(v)); if(n < Infinity) perto.push({nota:n, verbo:v, de:null});
+  });
+  perto.sort((x,y)=>x.nota-y.nota).forEach(x=>add(x.verbo, x.de, x.outros));
+  return out.slice(0, 4);
 }
 
-/* linha de erva clicável, usada sob cada verbo */
+/* nível de estoque vira prioridade: tenho > acabando > resto */
+const prioridadeEstoque = n => ({3:2, 2:1}[nivelDe(n)] || 0);
+
+
+/* refaz o banho quando a intenção muda — mas só se a pessoa ainda não mexeu
+   na sugestão anterior; se mexeu, o banho dela fica como está */
+
+let modoBanho = "intencao", ervaBuscaBanho = "", orixaBanho = null;
+
+function telaBanho(alvo){
+  if(passo===2){
+    const volta = document.createElement("button"); volta.className="trocar-caminho";
+    volta.innerHTML = sv(D.seta,"ico-sm")+"Voltar e ajustar as ervas";
+    volta.onclick = ()=>{ passo=1; window.scrollTo(0,0); render(); };
+    alvo.appendChild(volta);
+    passoReceita(alvo);
+    return;
+  }
+
+  document.body.dataset.modo = modoBanho;
+  const ab = document.createElement("div"); ab.className="abertura";
+  ab.innerHTML = "<h2>"+sv(D.gotas,"ico-lg")+"Montar o banho</h2>"
+    + "<p>Escolha como quer montar. As ervas escolhidas ficam juntas no fim da tela.</p>";
+  alvo.appendChild(ab);
+
+  /* ── três jeitos de montar, como abas dentro da tela ── */
+  const modos = document.createElement("div"); modos.className="modos"; modos.setAttribute("role","tablist");
+  [["intencao","Por intenção"],["erva","Por erva"],["orixa","Por orixá"]].forEach(([id,rot])=>{
+    const b = document.createElement("button"); b.className="modo"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", modoBanho===id);
+    b.dataset.modo = id;
+    b.innerHTML = '<i class="modo-pt"></i>'+rot;
+    b.onclick = ()=>{ modoBanho=id; render(); };
+    modos.appendChild(b);
+  });
+  alvo.appendChild(modos);
+
+  if(modoBanho==="intencao") blocoIntencao(alvo);
+  else if(modoBanho==="erva") blocoPorErva(alvo);
+  else blocoPorOrixa(alvo);
+
+  blocoBanhoAtual(alvo);
+}
+
+/* ── 1. por intenção ── */
+function blocoIntencao(alvo){
+  const perg = document.createElement("div"); perg.className="pergunta";
+  perg.innerHTML = "<h3>Para que é esse banho?</h3>"
+    + "<p>Escreva com suas palavras, por exemplo: atrair dinheiro, olho gordo ou ansiedade. Depois, escolha uma, três, cinco ou sete ervas.</p>";
+  alvo.appendChild(perg);
+
+  const campo = document.createElement("div"); campo.className="campo campo-grande";
+  campo.innerHTML = sv(D.lupa);
+  const inp = document.createElement("input");
+  inp.type="text"; inp.placeholder="Escreva a intenção…"; inp.value=intBusca;
+  inp.id="intencaoInp"; inp.autocomplete="off";
+  inp.setAttribute("aria-label","Para que é esse banho");
+  campo.appendChild(inp);
+  alvo.appendChild(campo);
+
+  const res = document.createElement("div"); res.className="v-res";
+  alvo.appendChild(res);
+
+  function mostrar(){
+    res.innerHTML = "";
+    const t = inp.value.trim();
+    if(sacode(t).length < 2) return;
+    const achados = buscarIntencao(t);
+    achados.forEach(({verbo, de, outros})=>{
+      const ja = verboEscolhido(verbo);
+      const b = document.createElement("button"); b.className="v-item int-item";
+      b.setAttribute("aria-pressed", ja);
+      b.innerHTML = '<span class="vi-nome">'
+          + (de ? '<i class="int-de">'+escaparHTML(de)+' →</i>' : '')
+          + '<b>'+escaparHTML(verbo)+'</b></span>'
+        + '<span class="vi-meta"><i class="int-rot">verbo de poder</i>'
+          + (outros.length ? '<i class="int-alt">também: '+outros.map(escaparHTML).join(" · ")+'</i>' : '')
+        + '</span>'
+        + '<span class="vi-ico">'+sv(ja?D.visto:D.mais,"ico-sm")+'</span>';
+      b.onclick = ()=>{ alternaVerbo(verbo); intBusca=""; render(); };
+      res.appendChild(b);
+    });
+    if(!achados.length){
+      const p0 = document.createElement("p"); p0.className="dica-vazia";
+      p0.textContent = "Não achei um verbo para isso. Tente outra palavra, como proteção, paz ou dinheiro.";
+      res.appendChild(p0);
+    }
+  }
+  inp.oninput = ()=>{ intBusca = inp.value; mostrar(); };
+  mostrar();
+
+  if(estado.verbos.length){
+    const esc = document.createElement("div"); esc.className="int-escolhidas";
+    esc.innerHTML = '<p class="vb-conta">Intenção do banho · '+estado.verbos.length+' de '+LIMITE_INTENCOES+'</p>';
+    const fila = document.createElement("div"); fila.className="v-tronos";
+    estado.verbos.forEach(v=>{
+      const c = document.createElement("button"); c.className="v-chipT int-chip";
+      c.setAttribute("aria-pressed","true");
+      c.setAttribute("aria-label","Tirar "+v+" da intenção");
+      c.innerHTML = escaparHTML(v)+sv(D.x,"ico-sm");
+      c.onclick = ()=>{ alternaVerbo(v); render(); };
+      fila.appendChild(c);
+    });
+    esc.appendChild(fila);
+    if(estado.verbos.length >= LIMITE_INTENCOES){
+      const p1=document.createElement("p"); p1.className="dica-vazia";
+      p1.textContent = "Chegou a 7 intenções, o máximo. Tire uma para escolher outra.";
+      esc.appendChild(p1);
+    }
+    alvo.appendChild(esc);
+
+    /* uma escolha por intenção: a pessoa escolhe a erva; a do app aparece só como "sugestão" */
+    const carrega = (e, v) => IDX[e.n].v.includes(v) || (!verboDaCasa(v) && IDX[e.n].k.includes(sacode(v)));
+    estado.verbos.forEach(v=>{
+      const ervas = DADOS_TOTAL.filter(e=>carrega(e,v))
+        .sort((x,y)=> prioridadeEstoque(y.n)-prioridadeEstoque(x.n) || x.k.localeCompare(y.k));
+      const sug = ervas.filter(e=>!temAlergia(e.n))
+        .sort((x,y)=> prioridadeEstoque(y.n)-prioridadeEstoque(x.n)
+          || estado.verbos.filter(w=>carrega(y,w)).length - estado.verbos.filter(w=>carrega(x,w)).length
+          || x.k.localeCompare(y.k))[0];
+      const escolhidas = ervas.filter(e=>noBanho(e.n));
+
+      const bloco = document.createElement("details"); bloco.className="int-bloco";
+      bloco.open = intAbertos[v] !== undefined ? intAbertos[v] : !escolhidas.length;
+      /* só guarda o que a pessoa abriu ou fechou com o dedo, não o estado inicial */
+      setTimeout(()=>{ bloco.ontoggle = ()=>{ intAbertos[v] = bloco.open; }; }, 0);
+      bloco.innerHTML = '<summary><span class="ib-tit"><b>'+escaparHTML(v)+'</b>'
+        + (escolhidas.length
+            ? '<i class="ib-ok">'+sv(D.visto,"ico-sm")+escolhidas.map(e=>escaparHTML(e.n)).join(", ")+'</i>'
+            : '<i class="ib-falta">Escolha uma erva para essa intenção</i>')
+        + '</span><span class="ib-n">'+ervas.length+' ervas</span></summary>';
+      const l = document.createElement("div"); l.className="vb-lista";
+      ervas.forEach(e=>l.appendChild(opcaoErva(e, sug && e.n===sug.n ? '<i class="tag-sug">sugestão</i>' : '')));
+      if(!ervas.length){
+        const p0=document.createElement("p"); p0.className="dica-vazia";
+        p0.textContent = "Nenhuma erva das tabelas carrega esse verbo. A escolha é sua, pelo fundamento.";
+        l.appendChild(p0);
+      }
+      bloco.appendChild(l);
+      alvo.appendChild(bloco);
+    });
+  }
+}
+
+/* ── 2. por nome da erva ── */
+function blocoPorErva(alvo){
+  const perg = document.createElement("div"); perg.className="pergunta";
+  perg.innerHTML = "<h3>Quais ervas você quer usar?</h3>"
+    + "<p>Procure pelo nome. As que você tem em casa aparecem primeiro.</p>";
+  alvo.appendChild(perg);
+
+  const campo = document.createElement("div"); campo.className="campo campo-grande";
+  campo.innerHTML = sv(D.lupa);
+  const inp = document.createElement("input");
+  inp.type="text"; inp.placeholder="Nome da erva…"; inp.value=ervaBuscaBanho;
+  inp.id="ervaBanhoInp"; inp.autocomplete="off";
+  inp.setAttribute("aria-label","Procurar erva pelo nome");
+  campo.appendChild(inp);
+  alvo.appendChild(campo);
+
+  const lista = document.createElement("div"); lista.className="vb-lista";
+  alvo.appendChild(lista);
+
+  function mostrar(){
+    lista.innerHTML = "";
+    const b = sacode(inp.value.trim());
+    let ervas = b ? DADOS_TOTAL.filter(e=>e.k.includes(b))
+                  : DADOS_TOTAL.filter(e=>prioridadeEstoque(e.n)>0);
+    if(b && !ervas.length){
+      ervas = DADOS_TOTAL.map(e=>({e, n: notaParecido(b, e.k)})).filter(x=>x.n<Infinity)
+        .sort((x,y)=>x.n-y.n).map(x=>x.e);
+    }
+    if(!b || ervas.every(e=>e.k.includes(b)))
+      ervas = ervas.sort((x,y)=> prioridadeEstoque(y.n)-prioridadeEstoque(x.n) || x.k.localeCompare(y.k));
+    if(!b){
+      const p0=document.createElement("p"); p0.className="vb-conta";
+      p0.textContent = ervas.length ? "Ervas que você tem em casa" : "Escreva o nome de uma erva para procurar.";
+      lista.appendChild(p0);
+    } else if(!ervas.length){
+      const p0=document.createElement("p"); p0.className="dica-vazia";
+      p0.textContent = "Nenhuma erva com esse nome.";
+      lista.appendChild(p0);
+    }
+    ervas.slice(0,40).forEach(e=>lista.appendChild(opcaoErva(e)));
+  }
+  inp.oninput = ()=>{ ervaBuscaBanho = inp.value; mostrar(); };
+  mostrar();
+}
+
+/* ── 3. por orixá ── */
+function blocoPorOrixa(alvo){
+  const perg = document.createElement("div"); perg.className="pergunta";
+  perg.innerHTML = "<h3>Na energia de qual orixá você quer montar seu banho?</h3>"
+    + "<p>Toque num orixá para ver as ervas dele.</p>";
+  alvo.appendChild(perg);
+
+  TRONOS.forEach(t2=>{
+    const grupo = document.createElement("div"); grupo.className="ox-grupo";
+    const cor = COR_TRONO[t2.c];
+    grupo.innerHTML = '<p class="ox-trono" style="color:'+cor+'">'+escaparHTML(t2.nome)+'</p>';
+    const fila = document.createElement("div"); fila.className="v-tronos";
+    t2.orixas.forEach(cod=>{
+      const b=document.createElement("button"); b.className="v-chipT";
+      const sel = orixaBanho===cod;
+      b.setAttribute("aria-pressed", sel);
+      b.textContent = ORIXAS[cod] || cod;
+      b.style.color = sel ? "#1A1917" : cor;
+      b.style.background = sel ? cor : rgba(cor,.13);
+      b.onclick = ()=>{ orixaBanho = sel ? null : cod; render(); };
+      fila.appendChild(b);
+    });
+    grupo.appendChild(fila);
+    alvo.appendChild(grupo);
+  });
+
+  if(!orixaBanho) return;
+  const nome = ORIXAS[orixaBanho] || orixaBanho;
+  [["Q","Ervas quentes"],["M","Ervas mornas"]].forEach(([t,rot])=>{
+    const ervas = DADOS_TOTAL.filter(e=>e.p.some(([c,tt])=>c===orixaBanho && tt===t))
+      .sort((x,y)=> prioridadeEstoque(y.n)-prioridadeEstoque(x.n) || x.k.localeCompare(y.k));
+    if(!ervas.length) return;
+    const sec = document.createElement("div"); sec.className="secao";
+    const verbos = verbosDe(orixaBanho, t);
+    sec.innerHTML = "<h3>"+sv(t==="Q"?D.chama:D.folha,"ico-sm")+rot+" de "+escaparHTML(nome)+" ("+ervas.length+")</h3>"
+      + (verbos.length ? "<p>Verbos de poder: "+verbos.map(escaparHTML).join(", ")+"</p>" : "");
+    alvo.appendChild(sec);
+    const l = document.createElement("div"); l.className="vb-lista";
+    ervas.forEach(e=>l.appendChild(opcaoErva(e)));
+    alvo.appendChild(l);
+  });
+}
+
+/* ── comum às três abas: o banho que está sendo montado, num menu à parte ── */
+let banhoAberto = false;
+function blocoBanhoAtual(alvo){
+  const n = estado.banho.length;
+  const box = document.createElement("details"); box.className="banho-drop";
+  box.open = banhoAberto;
+  setTimeout(()=>{ box.ontoggle = ()=>{ banhoAberto = box.open; }; }, 0);
+  const estadoTxt = !n ? "nenhuma erva ainda"
+    : !banhoImpar() ? '<em class="bd-par">'+n+' ervas · precisa ser 1, 3, 5 ou 7</em>'
+    : n+" erva"+(n!==1?"s":"")+" · pronto para ver a receita";
+  box.innerHTML = '<summary>'+sv(D.gotas)+'<span class="bd-tit"><b>Seu banho · '+n+' de '+LIMITE_BANHO+'</b>'
+    + '<i>'+estadoTxt+'</i></span></summary>';
+
+  const dentro = document.createElement("div"); dentro.className="bd-corpo";
+  if(n && !banhoImpar()) dentro.appendChild(avisoImpar());
+  if(n){
+    const p = document.createElement("p"); p.className="vb-conta"; p.textContent = "Toque numa erva para tirar.";
+    dentro.appendChild(p);
+    const lista = document.createElement("div"); lista.className="vb-lista";
+    estado.banho.forEach(nome=>{
+      const e = ervaPor(nome); if(!e) return;
+      const sp = estado.verbos.filter(v=>IDX[e.n].v.includes(v));
+      lista.appendChild(opcaoErva(e, sp.length ? '<i class="oe-multi">para '+sp.map(escaparHTML).join(", ")+'</i>' : ''));
+    });
+    dentro.appendChild(lista);
+  } else {
+    const p = document.createElement("p"); p.className="dica-vazia";
+    p.textContent = "As ervas que você escolher acima aparecem aqui.";
+    dentro.appendChild(p);
+  }
+  box.appendChild(dentro);
+  alvo.appendChild(box);
+
+  const b=document.createElement("button"); b.className="btn btn-add avancar";
+  b.disabled = !n || !banhoImpar();
+  b.innerHTML = "VER A RECEITA" + sv(D.abaixo);
+  b.onclick = ()=>{ passo=2; window.scrollTo(0,0); render(); };
+  alvo.appendChild(b);
+}
+
+/* linha de erva clicável */
+
 function opcaoErva(e, contexto){
   const nvE = nivelDe(e.n);
   const b = document.createElement("button");
@@ -2062,278 +2826,6 @@ function opcaoErva(e, contexto){
   return b;
 }
 
-/* ---------- escolha do caminho: três portas de entrada equivalentes ---------- */
-function renderEscolhaCaminho(alvo){
-  const perg = document.createElement("div"); perg.className="pergunta";
-  perg.innerHTML = "<h3>Por onde você quer começar?</h3>"
-    + "<p>Três jeitos de montar o mesmo banho — escolha o que fizer mais sentido agora.</p>";
-  alvo.appendChild(perg);
-
-  const box = document.createElement("div"); box.className="caminhos";
-  [["verbo", D.raio,  "Pelo que o banho deve fazer", "Escolha um verbo de poder — descarregar, abrir, curar, prosperar…"],
-   ["trono", D.cruz,  "Pelo trono ou orixá",          "Navegue pelos sete tronos e veja os verbos de cada um"],
-   ["erva",  D.folha, "Pelas ervas que já tenho",     "Monte direto com o que está marcado no seu herbário"]]
-  .forEach(([c, ico, tit, desc])=>{
-    const b = document.createElement("button"); b.className="caminho";
-    b.innerHTML = '<span class="ci">'+sv(ico)+'</span>'
-      + '<span class="ct"><b>'+tit+'</b><i>'+desc+'</i></span>'
-      + sv(D.seta,"ico-sm");
-    b.onclick = ()=>{ caminhoBanho=c; vBusca=""; vTrono=null; window.scrollTo(0,0); render(); };
-    box.appendChild(b);
-  });
-  alvo.appendChild(box);
-}
-
-/* linha de resultado de um verbo, usada nos caminhos "verbo" e "trono" */
-function itemVerbo(v){
-  const b2=document.createElement("button"); b2.className="v-item";
-  b2.setAttribute("aria-pressed", verboEscolhido(v));
-  const orix = [...new Set(VERBO_ORIGEM[v].map(([c])=>c))]
-    .map(c=>'<i class="ox" style="color:'+corOrixa(c)+'" title="'+(ORIXAS[c]||c)+'">'+c+'</i>').join(" ");
-  const temps = [...new Set(VERBO_ORIGEM[v].map(([,t2])=>t2))]
-    .map(t2=>'<i class="tp '+(t2==="Q"?"q":"m")+'">'+sv(t2==="Q"?D.chama:D.folha,"ico-sm")+(t2==="Q"?"quente":"morna")+'</i>').join("");
-  b2.innerHTML = '<span class="vi-nome">'+v+'</span>'
-    + '<span class="vi-meta">'+temps+orix+'<i class="vi-n">'+ervasDoVerbo(v).length+' ervas</i></span>'
-    + '<span class="vi-ico">'+sv(verboEscolhido(v)?D.visto:D.mais,"ico-sm")+'</span>';
-  b2.onclick = ()=>{ alternaVerbo(v); vBusca=""; render(); };
-  return b2;
-}
-
-/* ---------- caminho "pelas ervas que já tenho": pula direto pro estoque marcado ---------- */
-function renderCaminhoErva(alvo){
-  const perg = document.createElement("div"); perg.className="pergunta";
-  perg.innerHTML = "<h3>Quais ervas entram no banho?</h3>"
-    + "<p>Tudo o que está marcado no seu herbário — tenho, acabando ou a repor.</p>";
-  alvo.appendChild(perg);
-
-  const marcadas = DADOS_TOTAL.filter(e=>nivelDe(e.n)>0)
-    .sort((a,b)=> (ORDEM_ESTADO[nivelDe(a.n)] - ORDEM_ESTADO[nivelDe(b.n)]) || a.k.localeCompare(b.k));
-
-  if(!marcadas.length){
-    const p0=document.createElement("p"); p0.className="dica-vazia";
-    p0.innerHTML = "Você ainda não marcou nenhuma erva no herbário. Volte à aba Herbário e marque "
-      + "tenho, acabando ou a repor — elas aparecem aqui.";
-    alvo.appendChild(p0);
-    return;
-  }
-
-  const cont = document.createElement("p"); cont.className="vb-conta";
-  cont.textContent = marcadas.length + " erva" + (marcadas.length!==1?"s":"") + " marcada"
-    + (marcadas.length!==1?"s":"") + " no seu herbário";
-  alvo.appendChild(cont);
-
-  const lista = document.createElement("div"); lista.className="vb-lista";
-  marcadas.forEach(e=>lista.appendChild(opcaoErva(e)));
-  alvo.appendChild(lista);
-
-  const b=document.createElement("button"); b.className="btn btn-add avancar";
-  b.innerHTML = "VER A RECEITA ("+estado.banho.length+")" + sv(D.abaixo);
-  b.onclick = ()=>{ passo=2; window.scrollTo(0,0); render(); };
-  alvo.appendChild(b);
-}
-
-/* ---------- passo 1: escolher o caminho, depois intenção e ervas ---------- */
-function passoIntencao(alvo){
-  const nv = estado.verbos.length, metaV = estado.alvoV;
-
-  if(caminhoBanho===null && !caminhoBanhoAuto){
-    caminhoBanhoAuto = true;
-    if(estado.verbos.length) caminhoBanho = "verbo";
-    else if(estado.banho.length) caminhoBanho = "erva";
-  }
-  if(caminhoBanho===null){ renderEscolhaCaminho(alvo); return; }
-
-  const trocar = document.createElement("button"); trocar.className="trocar-caminho";
-  trocar.innerHTML = sv(D.seta,"ico-sm")+"Escolher outro caminho";
-  trocar.onclick = ()=>{ caminhoBanho=null; vBusca=""; vTrono=null; window.scrollTo(0,0); render(); };
-  alvo.appendChild(trocar);
-
-  if(caminhoBanho==="erva"){ renderCaminhoErva(alvo); return; }
-
-  if(caminhoBanho==="verbo"){
-    const perg = document.createElement("div"); perg.className="pergunta";
-    perg.innerHTML = "<h3>O que este banho deve fazer?</h3>"
-      + "<p>Escreva o verbo — descarregar, abrir, cortar, curar, prosperar…</p>";
-    alvo.appendChild(perg);
-
-    const campo = document.createElement("div"); campo.className="campo campo-grande";
-    campo.innerHTML = sv(D.lupa);
-    const inp = document.createElement("input");
-    inp.type="text"; inp.placeholder="Escreva aqui o verbo…"; inp.value=vBusca;
-    inp.setAttribute("aria-label","Escreva o verbo");
-    campo.appendChild(inp);
-    alvo.appendChild(campo);
-
-    const res = document.createElement("div"); res.className="v-res";
-    alvo.appendChild(res);
-
-    function resultados(){
-      const b = sacode(inp.value.trim());
-      res.innerHTML = "";
-      if(!b) return;
-      const lista = TODOS_VERBOS.filter(v=>sacode(v).includes(b) || sinonimosDe(v).some(s=>sacode(s).includes(b)));
-      lista.slice(0,24).forEach(v=>res.appendChild(itemVerbo(v)));
-      if(!lista.some(v=>sacode(v)===b)){
-        const novo=document.createElement("button"); novo.className="v-novo";
-        novo.innerHTML = sv(D.mais,"ico-sm")+'Acrescentar <b>'+textoLivre(inp.value.trim())+'</b> como verbo seu';
-        novo.onclick = ()=>{ const t2=textoLivre(inp.value); if(t2){ vBusca=""; alternaVerbo(t2); render(); } };
-        res.appendChild(novo);
-      }
-    }
-    inp.oninput = ()=>{ vBusca = inp.value; resultados(); };
-    resultados();
-
-    if(!nv){
-      const p0=document.createElement("p"); p0.className="dica-vazia";
-      p0.innerHTML = "Escreva um verbo acima. Assim que você escolher, as ervas que carregam aquele verbo aparecem logo abaixo dele.";
-      alvo.appendChild(p0);
-      return;
-    }
-  } else {
-    const perg = document.createElement("div"); perg.className="pergunta";
-    perg.innerHTML = "<h3>Qual trono ou orixá este banho serve?</h3>"
-      + "<p>Toque num trono para ver os verbos que ele carrega.</p>";
-    alvo.appendChild(perg);
-
-    const tr = document.createElement("div"); tr.className="v-tronos v-tronos-abertos";
-    TRONOS.forEach(t2=>{
-      const b=document.createElement("button"); b.className="v-chipT";
-      const cor = COR_TRONO[t2.c];
-      b.setAttribute("aria-pressed", vTrono===t2.c);
-      b.textContent = t2.nome;
-      b.style.color = vTrono===t2.c ? "#1A1917" : cor;
-      b.style.background = vTrono===t2.c ? cor : rgba(cor,.13);
-      b.onclick = ()=>{ vTrono = (vTrono===t2.c ? null : t2.c); render(); };
-      tr.appendChild(b);
-    });
-    alvo.appendChild(tr);
-
-    const res = document.createElement("div"); res.className="v-res";
-    if(vTrono){
-      TODOS_VERBOS.filter(v=>VERBO_ORIGEM[v].some(([c])=>orixasDoTrono(vTrono).includes(c)))
-        .forEach(v=>res.appendChild(itemVerbo(v)));
-    }
-    alvo.appendChild(res);
-
-    if(!nv){
-      const p0=document.createElement("p"); p0.className="dica-vazia";
-      p0.innerHTML = "Toque num trono acima para ver os verbos que ele carrega e escolher um ou mais.";
-      alvo.appendChild(p0);
-      return;
-    }
-  }
-
-  /* ── quantos verbos quero ── */
-  const qv = document.createElement("div"); qv.className="secao secao-topo";
-  qv.innerHTML = "<h3>"+sv(D.raio,"ico-sm")+"Quantos verbos neste banho</h3>";
-  alvo.appendChild(qv);
-
-  const selV = document.createElement("div"); selV.className="alvos alvos-v";
-  [1,3,5,7].forEach(n=>{
-    const b=document.createElement("button");
-    b.className="alvo"; b.setAttribute("aria-pressed", estado.alvoV===n);
-    b.innerHTML = "<b>"+n+"</b><u>verbo"+(n>1?"s":"")+"</u>";
-    b.onclick = ()=>{ estado.alvoV=n; salvar(); render(); };
-    selV.appendChild(b);
-  });
-  alvo.appendChild(selV);
-
-  const cv = document.createElement("div"); cv.className="contagem";
-  cv.dataset.situacao = nv===metaV ? "ok" : (nv<metaV ? "falta" : "excesso");
-  cv.innerHTML = sv(nv===metaV ? D.visto : D.aviso,"ico-sm")
-    + "<b>"+nv+" de "+metaV+"</b><span>"
-    + (nv===metaV ? "intenção definida" : nv<metaV ? "faltam "+(metaV-nv) : (nv-metaV)+" além do número")
-    + "</span>";
-  alvo.appendChild(cv);
-
-  /* ── filtro comum a todas as listas ── */
-  const fl = document.createElement("div"); fl.className="v-tronos v-filtro2";
-  const fb = document.createElement("button"); fb.className="v-chipT";
-  fb.setAttribute("aria-pressed", soTenho);
-  fb.innerHTML = sv(D.visto,"ico-sm")+"só o que tenho no armário";
-  fb.onclick = ()=>{ soTenho = !soTenho; render(); };
-  fl.appendChild(fb);
-  alvo.appendChild(fl);
-
-  /* ── um bloco por verbo, com suas ervas ── */
-  const tv = document.createElement("div"); tv.className="secao";
-  tv.innerHTML = "<h3>"+sv(D.folha,"ico-sm")+"Ervas de cada verbo escolhido</h3>"
-    + "<p>Toque numa erva para pô-la no banho.</p>";
-  alvo.appendChild(tv);
-
-  estado.verbos.forEach(v=>{
-    const bloco = document.createElement("div"); bloco.className="vb-bloco";
-
-    const cab = document.createElement("div"); cab.className="vb-cab";
-    const orig = verboDaCasa(v)
-      ? [...new Set(VERBO_ORIGEM[v].map(([c])=>c))]
-          .map(c=>'<i class="ox" style="color:'+corOrixa(c)+'">'+c+'</i>').join(" ")
-      : '<i class="vb-proprio">verbo seu</i>';
-    const temps = verboDaCasa(v)
-      ? [...new Set(VERBO_ORIGEM[v].map(([,t])=>t))]
-          .map(t=>'<i class="tp '+(t==="Q"?"q":"m")+'">'+sv(t==="Q"?D.chama:D.folha,"ico-sm")+(t==="Q"?"quente":"morna")+'</i>').join("")
-      : "";
-    cab.innerHTML = '<div class="vb-tit"><h3>'+v+'</h3></div>'
-      + '<div class="vb-org">'+temps+orig+'</div>';
-    const xx = document.createElement("button"); xx.className="vb-x";
-    xx.setAttribute("aria-label","Tirar o verbo "+v);
-    xx.innerHTML = sv(D.x,"ico-sm");
-    xx.onclick = ()=>{ alternaVerbo(v); render(); };
-    cab.appendChild(xx);
-    bloco.appendChild(cab);
-
-    let ervas = ervasDoVerbo(v);
-    const total = ervas.length;
-    if(soTenho) ervas = ervas.filter(e=>nivelDe(e.n)===3);
-
-    const cont = document.createElement("p"); cont.className="vb-conta";
-    cont.textContent = total
-      ? total + " erva" + (total!==1?"s":"") + " carrega" + (total!==1?"m":"") + " este verbo"
-        + (soTenho ? " · " + ervas.length + " no seu armário" : "")
-      : "Nenhuma erva das tabelas carrega este verbo — a escolha é sua, pelo fundamento.";
-    bloco.appendChild(cont);
-
-    const lista = document.createElement("div"); lista.className="vb-lista";
-    const abertoTudo = verMais === v;
-    const limite = abertoTudo ? ervas.length : 6;
-    ervas.slice(0, limite).forEach(e=>lista.appendChild(opcaoErva(e)));
-    bloco.appendChild(lista);
-
-    if(ervas.length > limite){
-      const mais = document.createElement("button"); mais.className="v-mais";
-      mais.textContent = "ver as outras "+(ervas.length-limite);
-      mais.onclick = ()=>{ verMais = v; render(); };
-      bloco.appendChild(mais);
-    } else if(abertoTudo && ervas.length > 6){
-      const menos = document.createElement("button"); menos.className="v-mais";
-      menos.textContent = "mostrar menos";
-      menos.onclick = ()=>{ verMais = false; render(); };
-      bloco.appendChild(menos);
-    }
-
-    alvo.appendChild(bloco);
-  });
-
-  /* ── ervas que servem a mais de um verbo ── */
-  if(nv > 1){
-    const multi = ervasPorVerbo().filter(x=>x.n>1);
-    if(multi.length){
-      const g = document.createElement("div"); g.className="secao secao-topo";
-      g.innerHTML = "<h3>"+sv(D.raio,"ico-sm")+"Servem a mais de um verbo</h3>"
-        + "<p>"+multi.length+" erva"+(multi.length!==1?"s":"")+" cobre"+(multi.length!==1?"m":"")
-        + " várias intenções ao mesmo tempo. Rendem mais na composição.</p>";
-      alvo.appendChild(g);
-      multi.slice(0,10).forEach(({e,n:qtd,casam})=>{
-        alvo.appendChild(opcaoErva(e, '<i class="oe-multi">'+qtd+' verbos · '+casam.join(", ")+'</i>'));
-      });
-    }
-  }
-
-  const b=document.createElement("button"); b.className="btn btn-add avancar";
-  b.innerHTML = "VER A RECEITA ("+estado.banho.length+")" + sv(D.abaixo);
-  b.onclick = ()=>{ passo=2; window.scrollTo(0,0); render(); };
-  alvo.appendChild(b);
-}
 
 /* ---------- passo 2: a receita ---------- */
 function passoReceita(alvo){
@@ -2343,7 +2835,7 @@ function passoReceita(alvo){
     const v=document.createElement("div"); v.className="vazio";
     v.innerHTML = '<div class="vazioIco">'+sv(D.gotas,"ico-lg")+'</div>'
       + "<strong>Receita vazia</strong>"
-      + "<span>Volte ao passo 1 para escolher as ervas, ou use <b>adicionar ao banho</b> "
+      + "<span>Volte, escreva a intenção do banho, ou use <b>adicionar ao banho</b> "
       + "no cartão de qualquer erva do herbário.</span>";
     alvo.appendChild(v);
     return;
@@ -2392,7 +2884,7 @@ function passoReceita(alvo){
     cb.appendChild(fila);
     if(orfaos.length){
       const p2 = document.createElement("p"); p2.className="cob-nota";
-      p2.innerHTML = "Sem erva para <b>"+orfaos.join(", ")+"</b>. Volte ao passo 1 para encontrar quem carrega.";
+      p2.innerHTML = "Sem erva para <b>"+orfaos.join(", ")+"</b>. Volte e acrescente uma erva que carregue esse verbo.";
       cb.appendChild(p2);
     }
     alvo.appendChild(cb);
@@ -2417,26 +2909,6 @@ function passoReceita(alvo){
       });
   eq.appendChild(dots);
   alvo.appendChild(eq);
-
-  const qe = document.createElement("div"); qe.className="secao";
-  qe.innerHTML = "<h3>"+sv(D.gotas,"ico-sm")+"Quantas ervas nesta receita</h3>";
-  alvo.appendChild(qe);
-  const selE = document.createElement("div"); selE.className="alvos";
-  [1,3,5,7].forEach(k=>{
-    const b=document.createElement("button");
-    b.className="alvo"; b.setAttribute("aria-pressed", estado.alvo===k);
-    b.innerHTML = "<b>"+k+"</b><u>erva"+(k>1?"s":"")+"</u>";
-    b.onclick = ()=>{ estado.alvo=k; salvar(); render(); };
-    selE.appendChild(b);
-  });
-  alvo.appendChild(selE);
-  const ce = document.createElement("div"); ce.className="contagem";
-  ce.dataset.situacao = n===estado.alvo ? "ok" : (n<estado.alvo ? "falta" : "excesso");
-  ce.innerHTML = sv(n===estado.alvo ? D.visto : D.aviso,"ico-sm")
-    + "<b>"+n+" de "+estado.alvo+"</b><span>"
-    + (n===estado.alvo ? "composição fechada" : n<estado.alvo ? "faltam "+(estado.alvo-n) : (n-estado.alvo)+" além do número")
-    + "</span>";
-  alvo.appendChild(ce);
 
   const rc = document.createElement("div"); rc.className="secao";
   rc.innerHTML = "<h3>"+sv(D.gotas,"ico-sm")+"A receita</h3>"
@@ -2503,7 +2975,9 @@ function passoReceita(alvo){
     + "\n\nQ = quente · M = morna";
 
   const acao=document.createElement("div"); acao.className="acao";
+  if(!banhoImpar()) alvo.appendChild(avisoImpar());
   const br=document.createElement("button"); br.className="btn btn-add";
+  br.disabled = !banhoImpar();
   br.innerHTML = sv(D.nota)+"REGISTRAR BANHO TOMADO";
   br.onclick = abrirRegistro;
   const bc=document.createElement("button"); bc.className="btn btn-urg";
@@ -2517,10 +2991,11 @@ function passoReceita(alvo){
   bl.innerHTML = sv(D.x)+"Esvaziar composição";
   bl.onclick = ()=>{ estado.banho=[]; salvar(); render(); };
   const blmb=document.createElement("button"); blmb.className="btn btn-sec";
-  blmb.innerHTML = sv(D.nota,"ico-sm")+"Lembrar deste banho";
+  blmb.innerHTML = sv(D.nota,"ico-sm")+"Lembrar de repetir este banho";
   blmb.onclick = ()=>abrirLembrete({
-    titulo: "Tomar banho" + (estado.verbos.length ? " — "+estado.verbos.join(", ") : ""),
-    itens: estado.banho.map(nome=>"• "+nome).join("\n")
+    titulo: "Repetir banho" + (estado.verbos.length ? " — "+estado.verbos.join(", ") : ""),
+    itens: estado.banho.map(nome=>"• "+nome).join("\n"),
+    repete: "dias", intervalo: 7
   });
   acao.appendChild(br); acao.appendChild(bc); acao.appendChild(blmb); acao.appendChild(bl);
   alvo.appendChild(acao);
@@ -2532,17 +3007,20 @@ function passoReceita(alvo){
     alvo.appendChild(ir);
   }
 
-  if(n===estado.alvo && estado.alvo>0){
-    if(!jaOfereceu){ jaOfereceu = true; setTimeout(abrirRegistro, 450); }
-  } else { jaOfereceu = false; }
 }
 
 /* ---------- registro do banho tomado ---------- */
-let jaOfereceu = false;
 
+let regHumor = {antes:"", depois:""};
+function chipsHumor(grupo, sel){
+  return '<div class="humor-chips" data-grupo="'+grupo+'">' + HUMORES.map(([id,ico,rot])=>
+    '<button type="button" class="humor-chip" data-id="'+id+'" aria-pressed="'+(sel===id)+'">'
+      + '<span class="humor-ico">'+ico+'</span>'+rot+'</button>').join("") + '</div>';
+}
 function abrirRegistro(){
   const c = document.getElementById("regCorpo");
-  const hoje = new Date().toISOString().slice(0,10);
+  const hoje = dataLocal(new Date());
+  regHumor = {antes:"", depois:""};
   c.innerHTML =
       '<div class="reg-cab"><h3>Registrar banho</h3>'
     + '<p>Guarde a receita, a data e o que sentiu. Fica no seu histórico.</p></div>'
@@ -2551,6 +3029,8 @@ function abrirRegistro(){
     + '<div class="reg-receita"><h5>'+sv(D.gotas,"ico-sm")+'Receita</h5>'
     + (estado.verbos.length ? '<p class="reg-v">'+estado.verbos.join(" · ")+'</p>' : '')
     + '<ul>'+estado.banho.map(n=>"<li>"+n+"</li>").join("")+'</ul></div>'
+    + '<div class="reg-campo"><label>Como você estava antes</label>' + chipsHumor("antes","") + '</div>'
+    + '<div class="reg-campo"><label>Como você ficou depois</label>' + chipsHumor("depois","") + '</div>'
     + '<div class="reg-campo"><label for="regNota">Anotações</label>'
     + '<textarea id="regNota" rows="4" placeholder="Como foi, o que sentiu, orientação recebida…"></textarea></div>'
     + '<div class="reg-acoes">'
@@ -2560,37 +3040,234 @@ function abrirRegistro(){
 
   document.getElementById("registro").hidden = false;
 
+  c.querySelectorAll(".humor-chip").forEach(b=>{
+    b.onclick = ()=>{
+      const grupo = b.closest(".humor-chips").dataset.grupo;
+      regHumor[grupo] = (regHumor[grupo]===b.dataset.id) ? "" : b.dataset.id;
+      c.querySelectorAll('.humor-chips[data-grupo="'+grupo+'"] .humor-chip').forEach(x=>
+        x.setAttribute("aria-pressed", x.dataset.id===regHumor[grupo]));
+    };
+  });
+
   document.getElementById("regCancelar").onclick = fecharRegistro;
   document.getElementById("regSalvar").onclick = ()=>{
     estado.receitas.unshift({
       data: document.getElementById("regData").value || hoje,
       verbos: [...estado.verbos],
       ervas: [...estado.banho],
-      nota: document.getElementById("regNota").value.trim()
+      nota: document.getElementById("regNota").value.trim(),
+      humorAntes: regHumor.antes,
+      humorDepois: regHumor.depois
     });
     salvar(); fecharRegistro(); render();
   };
 }
 function fecharRegistro(){ document.getElementById("registro").hidden = true; }
 
-function blocoHistorico(alvo){
-  if(!estado.receitas.length) return;
+/* ---------- diário: vibração das receitas, reflexo do mês, ervas mais usadas, PIN ---------- */
+const dataLocal = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+
+function orixasDaReceita(r){
+  const set = new Set();
+  (r.ervas||[]).forEach(nome=>{
+    const e = ervaPor(nome);
+    if(e) e.o.forEach(c=>set.add(c));
+  });
+  return [...set];
+}
+function receitaBateVibra(r, vibra){
+  if(!vibra) return true;
+  if(vibra.tipo==="verbo") return (r.verbos||[]).includes(vibra.valor);
+  const orixas = orixasDaReceita(r);
+  if(vibra.tipo==="trono") return orixas.some(c=>{ const t=tronoDeOrixa(c); return t && t.c===vibra.valor; });
+  return orixas.includes(vibra.valor);
+}
+function ervaBateVibra(e, vibra){
+  if(!vibra) return true;
+  if(vibra.tipo==="verbo") return !!(IDX[e.n] && IDX[e.n].v.includes(vibra.valor));
+  if(vibra.tipo==="trono") return e.o.some(c=>{ const t=tronoDeOrixa(c); return t && t.c===vibra.valor; });
+  return e.o.includes(vibra.valor);
+}
+function rotuloVibraDiario(v){
+  if(!v) return "";
+  if(v.tipo==="trono") return (TRONOS.find(t=>t.c===v.valor)||{}).nome || v.valor;
+  if(v.tipo==="verbo") return v.valor;
+  return ORIXAS[v.valor] || v.valor;
+}
+
+/* dias seguidos com ao menos um banho registrado — conta a partir de hoje
+   (ou de ontem, se hoje ainda não teve banho, pra não zerar antes da hora) */
+function sequenciaCuidado(){
+  const dias = new Set([...estado.receitas, ...estado.entradas].map(r=>r.data).filter(Boolean));
+  if(!dias.size) return 0;
+  const cursor = new Date();
+  if(!dias.has(dataLocal(cursor))) cursor.setDate(cursor.getDate()-1);
+  let n = 0;
+  while(dias.has(dataLocal(cursor))){ n++; cursor.setDate(cursor.getDate()-1); }
+  return n;
+}
+
+function reflexoDoMes(){
+  const ym = dataLocal(new Date()).slice(0,7);
+  const doMes = estado.receitas.filter(r=>r.data && r.data.slice(0,7)===ym);
+  if(!doMes.length) return null;
+  const contaOrixa = {}, contaVerbo = {};
+  doMes.forEach(r=>{
+    orixasDaReceita(r).forEach(c=>{ contaOrixa[c]=(contaOrixa[c]||0)+1; });
+    (r.verbos||[]).forEach(v=>{ contaVerbo[v]=(contaVerbo[v]||0)+1; });
+  });
+  const topOrixas = Object.entries(contaOrixa).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([c])=>c);
+  const topVerbos = Object.entries(contaVerbo).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([v])=>v);
+  return { qtd: doMes.length, mes: MESES[new Date().getMonth()], topOrixas, topVerbos };
+}
+
+function ervasMaisUsadas(limite){
+  const conta = {};
+  estado.receitas.forEach(r=>(r.ervas||[]).forEach(nome=>{ conta[nome]=(conta[nome]||0)+1; }));
+  const total = Object.values(conta).reduce((a,b)=>a+b,0);
+  const lista = Object.entries(conta).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0])).slice(0, limite||8)
+    .map(([nome,qtd])=>({nome, qtd, pct: total ? Math.round(qtd/total*1000)/10 : 0}));
+  return { lista, total };
+}
+
+/* chip de vibração (orixá/trono/verbo), usado no reflexo do mês — toca pra filtrar o diário por ela */
+function chipVibra(tipo, valor, extra){
+  const cor = tipo==="verbo" ? "var(--cinza)" : corOrixa(tipo==="trono" ? (TRONOS.find(t=>t.c===valor).orixas[0]) : valor);
+  const rot = tipo==="verbo" ? valor : (tipo==="trono" ? TRONOS.find(t=>t.c===valor).nome : (ORIXAS[valor]||valor));
+  const ativo = vibraDiario && vibraDiario.tipo===tipo && vibraDiario.valor===valor;
+  const b = document.createElement("button"); b.className="vibra-chip";
+  b.setAttribute("aria-pressed", !!ativo);
+  b.style.color = ativo ? "#1A1917" : cor;
+  b.style.background = ativo ? cor : "transparent";
+  b.style.boxShadow = ativo ? "none" : "inset 0 0 0 1px "+cor;
+  b.innerHTML = rot + (extra ? "<i>"+extra+"</i>" : "");
+  b.onclick = ()=>{ vibraDiario = ativo ? null : {tipo, valor}; render(); };
+  return b;
+}
+
+/* ---------- diário: PIN de proteção — trava leve de tela, não é criptografia ---------- */
+let editandoPin = false;
+function blocoPin(alvo){
+  const box = document.createElement("div"); box.className="diario-pin-box";
+  if(editandoPin){
+    box.innerHTML = '<div class="v-novo-inline"><input type="password" id="pinNovo" inputmode="numeric" '
+      + 'placeholder="PIN novo (4 a 8 números)" autocomplete="off" maxlength="8">'
+      + '<button class="ok" id="pinOk" aria-label="Salvar PIN">'+sv(D.mais,"ico-sm")+'</button>'
+      + '<button class="cancel" id="pinCancelar" aria-label="Cancelar">'+sv(D.x,"ico-sm")+'</button></div>';
+    alvo.appendChild(box);
+    const inp = document.getElementById("pinNovo"); inp.focus();
+    const confirmarPin = ()=>{
+      const v = inp.value.replace(/\D/g,"");
+      if(v.length<4) return;
+      estado.diarioPin = v; diarioDesbloqueado = true; editandoPin=false;
+      salvar(); render();
+    };
+    document.getElementById("pinOk").onclick = confirmarPin;
+    document.getElementById("pinCancelar").onclick = ()=>{ editandoPin=false; render(); };
+    inp.onkeydown = ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); confirmarPin(); } };
+  } else {
+    const b = document.createElement("button"); b.className="vchip-add";
+    b.innerHTML = sv(D.escudo,"ico-sm") + (estado.diarioPin ? "Remover PIN" : "Proteger com PIN");
+    b.onclick = ()=>{
+      if(estado.diarioPin){ estado.diarioPin=""; salvar(); render(); }
+      else { editandoPin=true; render(); }
+    };
+    box.appendChild(b);
+    alvo.appendChild(box);
+  }
+}
+function telaDiarioBloqueada(alvo){
+  const v = document.createElement("div"); v.className="vazio";
+  v.innerHTML = '<div class="vazioIco">'+sv(D.escudo,"ico-lg")+'</div>'
+    + "<strong>Diário protegido</strong>"
+    + "<span>Digite o PIN pra abrir seus registros.</span>";
+  alvo.appendChild(v);
+
+  const campo = document.createElement("div"); campo.className="campo campo-grande";
+  const inp = document.createElement("input");
+  inp.type="password"; inp.inputMode="numeric"; inp.maxLength=8; inp.placeholder="PIN";
+  inp.autocomplete="off"; inp.style.textAlign="center"; inp.style.letterSpacing=".3em";
+  campo.appendChild(inp);
+  alvo.appendChild(campo);
+
+  const erro = document.createElement("p"); erro.className="pin-erro"; erro.hidden=true;
+  erro.textContent = "PIN incorreto.";
+  alvo.appendChild(erro);
+
+  const b = document.createElement("button"); b.className="btn btn-add";
+  b.innerHTML = sv(D.escudo)+"DESBLOQUEAR";
+  const tentar = ()=>{
+    if(inp.value && inp.value===estado.diarioPin){ diarioDesbloqueado=true; render(); }
+    else { erro.hidden=false; inp.value=""; inp.focus(); }
+  };
+  b.onclick = tentar;
+  inp.onkeydown = ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); tentar(); } };
+  alvo.appendChild(b);
+
+  const esq = document.createElement("button"); esq.className="pin-esqueci";
+  esq.textContent = "Esqueci o PIN";
+  esq.onclick = ()=>{
+    if(confirm("O PIN só esconde a tela — seus registros continuam guardados. Remover a proteção agora?")){
+      estado.diarioPin=""; diarioDesbloqueado=true; salvar(); render();
+    }
+  };
+  alvo.appendChild(esq);
+
+  inp.focus();
+}
+
+function blocoHistorico(alvo, indices){
+  if(!indices.length) return;
   const h = document.createElement("div"); h.className="secao";
   h.innerHTML = "<h3>"+sv(D.gotas,"ico-sm")+"Banhos registrados</h3>"
-    + "<p>"+estado.receitas.length+" registro"+(estado.receitas.length>1?"s":"")+".</p>";
+    + "<p>"+indices.length+" registro"+(indices.length>1?"s":"")
+    + (indices.length!==estado.receitas.length ? " de "+estado.receitas.length : "") + ".</p>";
   alvo.appendChild(h);
 
-  estado.receitas.forEach((r,i)=>{
+  indices.forEach(i=>{
+    const r = estado.receitas[i];
     const d = document.createElement("div"); d.className="registro";
     const data = r.data ? r.data.split("-").reverse().join("/") : "";
-    d.innerHTML = '<div class="rg-cab"><b>'+data+'</b><i>'+r.ervas.length+' erva'+(r.ervas.length!==1?'s':'')+'</i></div>'
-      + (r.verbos.length ? '<p class="rg-v">'+r.verbos.join(" · ")+'</p>' : '')
-      + '<p class="rg-e">'+r.ervas.join(", ")+'</p>'
-      + (r.nota ? '<p class="rg-n">'+r.nota+'</p>' : '');
+    const humorIco = id => (HUMORES.find(h=>h[0]===id)||[])[1] || "";
+    const humor = (r.humorAntes || r.humorDepois)
+      ? '<span class="rg-humor">'+(r.humorAntes?humorIco(r.humorAntes):"")
+        + (r.humorAntes && r.humorDepois ? "<i>→</i>" : "")
+        + (r.humorDepois?humorIco(r.humorDepois):"")+'</span>'
+      : "";
+    d.innerHTML = '<div class="rg-cab"><b>'+data+'</b>'+humor+'<i>'+r.ervas.length+' erva'+(r.ervas.length!==1?'s':'')+'</i></div>'
+      + (r.verbos.length ? '<p class="rg-v">'+escaparHTML(r.verbos.join(" · "))+'</p>' : '')
+      + '<p class="rg-e">'+escaparHTML(r.ervas.join(", "))+'</p>'
+      + (r.nota ? '<p class="rg-n">'+escaparHTML(r.nota)+'</p>' : '');
     const x = document.createElement("button"); x.className="rg-x";
     x.setAttribute("aria-label","Apagar registro de "+data);
     x.innerHTML = sv(D.x,"ico-sm");
     x.onclick = ()=>{ estado.receitas.splice(i,1); salvar(); render(); };
+    d.appendChild(x);
+    alvo.appendChild(d);
+  });
+}
+
+function blocoEscritos(alvo, indices){
+  if(!indices.length) return;
+  const h = document.createElement("div"); h.className="secao secao-topo";
+  h.innerHTML = "<h3>"+sv(D.nota,"ico-sm")+"Escritos</h3>"
+    + "<p>"+indices.length+" entrada"+(indices.length>1?"s":"")
+    + (indices.length!==estado.entradas.length ? " de "+estado.entradas.length : "") + ".</p>";
+  alvo.appendChild(h);
+
+  const humorIco = id => (HUMORES.find(x=>x[0]===id)||[])[1] || "";
+  indices.forEach(i=>{
+    const en = estado.entradas[i];
+    const d = document.createElement("div"); d.className="registro";
+    const data = en.data ? en.data.split("-").reverse().join("/") : "";
+    d.innerHTML = '<div class="rg-cab"><b>'+data+'</b>'
+      + (en.humor ? '<span class="rg-humor">'+humorIco(en.humor)+'</span>' : '') + '</div>'
+      + '<p class="rg-n esc-texto">'+escaparHTML(en.texto)+'</p>';
+    const x = document.createElement("button"); x.className="rg-x";
+    x.setAttribute("aria-label","Apagar entrada de "+data);
+    x.innerHTML = sv(D.x,"ico-sm");
+    x.onclick = ()=>{ estado.entradas.splice(i,1); salvar(); render(); };
     d.appendChild(x);
     alvo.appendChild(d);
   });
@@ -2601,48 +3278,213 @@ function blocoHistorico(alvo){
 function telaDiario(alvo){
   const ab = document.createElement("div"); ab.className="abertura";
   ab.innerHTML = "<h2>"+sv(D.nota,"ico-lg")+"Diário</h2>"
-    + "<p>O que você registrou: banhos tomados e as ervas que ganharam anotação sua.</p>";
+    + "<p>O que você registrou: banhos tomados, ervas anotadas e o que você escreveu por conta própria.</p>";
   alvo.appendChild(ab);
+
+  if(estado.diarioPin && !diarioDesbloqueado){ telaDiarioBloqueada(alvo); return; }
+  blocoPin(alvo);
+
+  const escrever = document.createElement("button"); escrever.className="btn btn-add escrever-btn";
+  escrever.innerHTML = sv(D.mais)+"ESCREVER";
+  escrever.onclick = abrirEntrada;
+  alvo.appendChild(escrever);
 
   const anotadas = DADOS_TOTAL.filter(e=>estado.notas[e.n]);
 
-  if(!estado.receitas.length && !anotadas.length){
+  if(!estado.receitas.length && !anotadas.length && !estado.entradas.length){
     const v=document.createElement("div"); v.className="vazio";
     v.innerHTML = '<div class="vazioIco">'+sv(D.nota,"ico-lg")+'</div>'
       + "<strong>Diário vazio</strong>"
-      + "<span>Registre um banho na aba Banho, ou escreva uma anotação na ficha de qualquer erva.</span>";
+      + "<span>Toque em Escrever, registre um banho na aba Montar banho, ou anote algo na ficha de qualquer erva.</span>";
     alvo.appendChild(v);
     return;
   }
 
-  blocoHistorico(alvo);
+  const seq = sequenciaCuidado();
+  if(seq>0){
+    const sq = document.createElement("p"); sq.className="sequencia";
+    sq.innerHTML = "🔥 <b>"+seq+"</b> dia"+(seq!==1?"s":"")+" seguido"+(seq!==1?"s":"")+" cuidando de si";
+    alvo.appendChild(sq);
+  }
 
-  if(anotadas.length){
+  const refl = reflexoDoMes();
+  if(refl){
+    const rf = document.createElement("div"); rf.className="reflexo";
+    rf.innerHTML = "<h4>"+sv(D.raio,"ico-sm")+"Reflexo de "+refl.mes+"</h4>"
+      + "<p>"+refl.qtd+" banho"+(refl.qtd!==1?"s":"")+" registrado"+(refl.qtd!==1?"s":"")+" este mês.</p>";
+    alvo.appendChild(rf);
+    if(refl.topOrixas.length){
+      const l1 = document.createElement("p"); l1.className="reflexo-rotulo"; l1.textContent="Girou mais em torno de";
+      rf.appendChild(l1);
+      const c1 = document.createElement("div"); c1.className="vibra-chips";
+      refl.topOrixas.forEach(cod=>c1.appendChild(chipVibra("orixa", cod)));
+      rf.appendChild(c1);
+    }
+    if(refl.topVerbos.length){
+      const l2 = document.createElement("p"); l2.className="reflexo-rotulo"; l2.textContent="Verbos mais presentes";
+      rf.appendChild(l2);
+      const c2 = document.createElement("div"); c2.className="vibra-chips";
+      refl.topVerbos.forEach(v=>c2.appendChild(chipVibra("verbo", v)));
+      rf.appendChild(c2);
+    }
+  }
+
+  const uso = ervasMaisUsadas(8);
+  if(uso.lista.length){
+    const us = document.createElement("div"); us.className="secao secao-topo";
+    us.innerHTML = "<h3>"+sv(D.folha,"ico-sm")+"Ervas mais utilizadas</h3>"
+      + "<p>Contagem de quantas vezes cada erva entrou num banho registrado.</p>";
+    alvo.appendChild(us);
+    const box = document.createElement("div"); box.className="usomais";
+    uso.lista.forEach(({nome,qtd,pct})=>{
+      const linha = document.createElement("div"); linha.className="uso-linha";
+      linha.innerHTML = '<span class="uso-nome">'+nome+'</span>'
+        + '<span class="uso-barra"><i style="width:'+pct+'%"></i></span>'
+        + '<span class="uso-num">'+qtd+'× · '+pct+'%</span>';
+      box.appendChild(linha);
+    });
+    alvo.appendChild(box);
+  }
+
+  const campo = document.createElement("div"); campo.className="campo campo-grande";
+  campo.innerHTML = sv(D.lupa);
+  const inpBusca = document.createElement("input");
+  inpBusca.type="search"; inpBusca.id="buscaDiario";
+  inpBusca.placeholder="Buscar por palavra sua ou por erva…";
+  inpBusca.value = buscaDiario;
+  inpBusca.setAttribute("aria-label","Buscar no diário");
+  inpBusca.oninput = ()=>{ buscaDiario = inpBusca.value; render(); };
+  campo.appendChild(inpBusca);
+  alvo.appendChild(campo);
+
+  const tiposPresentes = [];
+  if(estado.receitas.length) tiposPresentes.push(["banhos","Banhos"]);
+  if(anotadas.length) tiposPresentes.push(["ervas","Ervas anotadas"]);
+  if(estado.entradas.length) tiposPresentes.push(["escritos","Escritos"]);
+  if(tiposPresentes.length > 1){
+    const ft = document.createElement("div"); ft.className="chips";
+    [["todos","Todos"], ...tiposPresentes].forEach(([id,rot])=>{
+      const b=document.createElement("button"); b.className="chip"; b.textContent=rot;
+      b.setAttribute("aria-pressed", filtroDiario===id);
+      b.onclick = ()=>{ filtroDiario=id; render(); };
+      ft.appendChild(b);
+    });
+    alvo.appendChild(ft);
+  } else if(filtroDiario!=="todos" && !tiposPresentes.some(([id])=>id===filtroDiario)){
+    filtroDiario = "todos";
+  }
+
+  if(vibraDiario){
+    const fv = document.createElement("div"); fv.className="diario-filtro-ativo";
+    const b = document.createElement("button"); b.className="chip";
+    b.textContent = "Vibração: "+rotuloVibraDiario(vibraDiario)+" ×";
+    b.onclick = ()=>{ vibraDiario=null; render(); };
+    fv.appendChild(b);
+    alvo.appendChild(fv);
+  }
+
+  const termoD = sacode(buscaDiario.trim());
+  const bateReceita = r => (!termoD || sacode(r.nota||"").includes(termoD)
+      || r.ervas.some(n=>sacode(n).includes(termoD))
+      || r.verbos.some(v=>sacode(v).includes(termoD)))
+    && receitaBateVibra(r, vibraDiario);
+  const bateErva = e => (!termoD || sacode(e.n).includes(termoD)
+      || sacode(estado.notas[e.n]||"").includes(termoD))
+    && ervaBateVibra(e, vibraDiario);
+  const bateEntrada = en => (!termoD || sacode(en.texto||"").includes(termoD)) && !vibraDiario;
+
+  const indicesReceitas = (filtroDiario==="ervas"||filtroDiario==="escritos") ? []
+    : estado.receitas.map((r,i)=>i).filter(i=>bateReceita(estado.receitas[i]));
+  const anotadasFiltradas = (filtroDiario==="banhos"||filtroDiario==="escritos") ? []
+    : anotadas.filter(bateErva);
+  const indicesEntradas = (filtroDiario==="banhos"||filtroDiario==="ervas") ? []
+    : estado.entradas.map((en,i)=>i).filter(i=>bateEntrada(estado.entradas[i]));
+
+  if((termoD || vibraDiario) && !indicesReceitas.length && !anotadasFiltradas.length && !indicesEntradas.length){
+    const v=document.createElement("div"); v.className="vazio";
+    v.innerHTML = '<div class="vazioIco">'+sv(D.lupa,"ico-lg")+'</div>'
+      + "<strong>Nada encontrado</strong>"
+      + "<span>Nenhum registro combina com "
+      + (termoD ? "<b>"+textoLivre(buscaDiario)+"</b>" : "esse recorte") + ". Tente outra busca ou toque em limpar.</span>";
+    alvo.appendChild(v);
+    const lb=document.createElement("button"); lb.className="btn btn-sec";
+    lb.textContent="Limpar busca e recorte";
+    lb.onclick = ()=>{ buscaDiario=""; vibraDiario=null; render(); };
+    alvo.appendChild(lb);
+    return;
+  }
+
+  blocoHistorico(alvo, indicesReceitas);
+  blocoEscritos(alvo, indicesEntradas);
+
+  if(anotadasFiltradas.length){
     const h = document.createElement("div");
-    h.className = "secao" + (estado.receitas.length ? " secao-topo" : "");
+    h.className = "secao" + ((indicesReceitas.length || indicesEntradas.length) ? " secao-topo" : "");
     h.innerHTML = "<h3>"+sv(D.folha,"ico-sm")+"Ervas com anotação</h3>"
-      + "<p>"+anotadas.length+" erva"+(anotadas.length>1?"s":"")+". Toque para abrir a ficha.</p>";
+      + "<p>"+anotadasFiltradas.length+" erva"+(anotadasFiltradas.length>1?"s":"")
+      + (anotadasFiltradas.length!==anotadas.length ? " de "+anotadas.length : "")
+      + ". Toque para abrir a ficha.</p>";
     alvo.appendChild(h);
 
-    anotadas.forEach(e=>{
+    anotadasFiltradas.forEach(e=>{
       const b = document.createElement("button"); b.className="anotada";
       const past = e.o.map(cod=>{ const c=corOrixa(cod);
         return '<i class="ox" style="color:'+c+'">'+cod+'</i>'; }).join(" ");
-      b.innerHTML = '<span class="an-cab"><b>'+e.n+'</b>'
+      b.innerHTML = '<span class="an-cab"><b>'+escaparHTML(e.n)+'</b>'
         + (temAlergia(e.n) ? '<i class="an-al">'+sv(D.proibido,"ico-sm")+'alergia</i>' : '')
         + '</span>'
         + '<span class="an-ox">'+past+'</span>'
-        + '<span class="an-nota">'+estado.notas[e.n]+'</span>';
+        + '<span class="an-nota">'+escaparHTML(estado.notas[e.n])+'</span>';
       b.onclick = ()=>abrirFicha(e);
       alvo.appendChild(b);
     });
   }
 }
 
+/* ---------- nome da casa, no título do Herbário ---------- */
+function pintarNomeCasa(){
+  const th = document.getElementById("tituloHerbario");
+  const cn = document.getElementById("capaNome");
+
+  if(aba!=="estoque"){
+    th.textContent = "Herbário";
+    cn.hidden = true; cn.innerHTML = "";
+    return;
+  }
+
+  if(editandoNome){
+    th.textContent = "Herbário";
+    cn.hidden = false;
+    cn.innerHTML = '<div class="v-novo-inline"><input type="text" id="nomeCasaInp" placeholder="Seu nome (opcional)" autocomplete="off" autocapitalize="words" value="'
+        + textoLivre(estado.nomeCasa||"") + '">'
+      + '<button class="ok" id="nomeCasaOk" aria-label="Salvar nome">'+sv(D.mais,"ico-sm")+'</button>'
+      + '<button class="cancel" id="nomeCasaCancelar" aria-label="Cancelar">'+sv(D.x,"ico-sm")+'</button></div>';
+    const inp = document.getElementById("nomeCasaInp");
+    inp.focus(); inp.select();
+    const confirmar = ()=>{
+      estado.nomeCasa = textoLivre(inp.value);
+      editandoNome = false;
+      salvar(); pintarNomeCasa();
+    };
+    document.getElementById("nomeCasaOk").onclick = confirmar;
+    document.getElementById("nomeCasaCancelar").onclick = ()=>{ editandoNome=false; pintarNomeCasa(); };
+    inp.onkeydown = ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); confirmar(); } };
+    return;
+  }
+
+  th.innerHTML = estado.nomeCasa
+    ? "Herbário<em> de "+escaparHTML(estado.nomeCasa)+"</em>"
+    : "Herbário";
+  cn.hidden = false;
+  cn.innerHTML = '<button class="vchip-add" id="capaNomeBtn">'+sv(D.mais,"ico-sm")
+    + (estado.nomeCasa ? "Editar seu nome" : "Seu nome") + '</button>';
+  document.getElementById("capaNomeBtn").onclick = ()=>{ editandoNome=true; pintarNomeCasa(); };
+}
+
 /* ---------- render ---------- */
 function render(){
   document.body.dataset.aba=aba;
-  document.getElementById("tituloHerbario").innerHTML=aba==="estoque" ? "Herbário de<span>[Nome da pessoa aqui]</span>" : "Herbário";
+  pintarNomeCasa();
   const c = contar(), T = DADOS_TOTAL.length;
   document.getElementById("barra").innerHTML =
       '<i class="b-cheio" style="width:'+(c[3]/T*100)+'%"></i>'
@@ -2660,15 +3502,28 @@ function render(){
   bb.textContent = estado.banho.length; bb.hidden = estado.banho.length===0;
 
   const bd = document.getElementById("badgeDiario");
-  const nd = estado.receitas.length + Object.keys(estado.notas).length;
+  const nd = estado.receitas.length + estado.entradas.length + Object.keys(estado.notas).length;
   bd.textContent = nd; bd.hidden = nd===0;
 
   const alvo = document.getElementById("conteudo");
+
+  /* um campo de texto dentro do conteúdo é recriado do zero a cada render —
+     sem isso, a pessoa perderia o foco e a posição do cursor a cada tecla digitada */
+  const focado = document.activeElement;
+  const focoId = focado && alvo.contains(focado) ? focado.id : null;
+  const focoSel = focoId && typeof focado.selectionStart==="number" ? [focado.selectionStart, focado.selectionEnd] : null;
+
   alvo.innerHTML = "";
   if(aba==="estoque") telaEstoque(alvo);
   else if(aba==="banho") telaBanho(alvo);
   else if(aba==="diario") telaDiario(alvo);
   else telaComprar(alvo);
+
+  if(focoId){
+    const el = document.getElementById(focoId);
+    if(el){ el.focus({preventScroll:true}); if(focoSel) el.setSelectionRange(focoSel[0], focoSel[1]); }
+  }
+
   atualizarFiltrosUX(); pintarIndice();
 }
 
@@ -2758,7 +3613,15 @@ document.getElementById("sheet").addEventListener("keydown",ev=>{
 /* ---------- eventos ---------- */
 document.getElementById("busca").addEventListener("input", ev=>{ busca=ev.target.value; render(); });
 function irPara(nome){
+  const trocouDeAba = aba !== nome;
   aba = nome;
+  if(nome!=="estoque" && busca){
+    busca = "";
+    const inpBusca = document.getElementById("busca");
+    if(inpBusca) inpBusca.value = "";
+  }
+  /* sempre pergunta de novo "por onde você quer começar" ao entrar na aba Banho —
+     nunca adivinha o caminho por causa de uma intenção antiga que sobrou salva */
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected", x.dataset.aba===nome));
   window.scrollTo(0,0); render();
 }
@@ -2778,20 +3641,41 @@ document.getElementById("fecharErvaSheet").onclick = fecharNovaErva;
 document.getElementById("fecharLembreteSheet").onclick = fecharLembrete;
 document.getElementById("lembreteSheet").addEventListener("click", ev=>{ if(ev.target.id==="lembreteSheet") fecharLembrete(); });
 document.getElementById("ervaSheet").addEventListener("click", ev=>{ if(ev.target.id==="ervaSheet") fecharNovaErva(); });
-document.addEventListener("keydown", ev=>{ if(ev.key==="Escape"){ fecharSheet(); fecharFicha(); fecharRegistro(); fecharNovaErva(); fecharLembrete(); } });
+document.getElementById("fecharEntradaSheet").onclick = fecharEntrada;
+document.getElementById("entradaSheet").addEventListener("click", ev=>{ if(ev.target.id==="entradaSheet") fecharEntrada(); });
+document.addEventListener("keydown", ev=>{ if(ev.key==="Escape"){ fecharSheet(); fecharFicha(); fecharRegistro(); fecharNovaErva(); fecharLembrete(); fecharEntrada(); } });
 
 function fecharSplash(){
   const sp = document.getElementById("splash");
   sp.classList.add("saindo");
   setTimeout(()=>{ sp.hidden = true; sp.classList.remove("saindo"); }, 320);
 }
-document.getElementById("spEntrar").onclick = fecharSplash;
+function salvarNomeSplash(){
+  const inp = document.getElementById("spNome");
+  if(!inp) return;
+  const nome = textoLivre(inp.value);
+  if(nome !== estado.nomeCasa){ estado.nomeCasa = nome; salvar(); pintarNomeCasa(); }
+}
+function renderSplash(){
+  /* abertura de uma tela só: aviso de versão de teste e entrada direta */
+  const corpo = document.getElementById("spConteudo");
+  if(!corpo) return;
+  const p = ONBOARDING[0];
+  document.getElementById("spPular").hidden = true;
+  document.getElementById("spNao").hidden = false;
+  document.getElementById("spDots").innerHTML = "";
+  corpo.innerHTML = "<h2>"+p.titulo+"</h2><p>"+p.corpo+"</p>";
+  const nav = document.getElementById("spNav");
+  nav.innerHTML = '<button class="btn btn-add" id="spEntrar">ENTRAR NO HERBÁRIO</button>';
+  document.getElementById("spEntrar").onclick = fecharSplash;
+}
 document.getElementById("spNao").onclick = ()=>{
   estado.ocultarBeta = true; salvar(); fecharSplash();
 };
 
 pintarChips();
 atualizarBotao();
+renderSplash();
 carregar();
 </script>
 </body>
